@@ -1,0 +1,174 @@
+{
+  "capturedAt": "2026-12-07T22:36:05.883Z",
+  "source": "API Recherche d’entreprises (INSEE/RNE) + BAN, licence Etalab 2.0",
+  "entries": [
+    {
+      "business": {
+        "siren": "947870697",
+        "siret": "94787069700010",
+        "name": "Lemarchand Plomberie",
+        "legalName": "Lemarchand Plomberie",
+        "naf": "43.22A",
+        "naf25": "43.22G",
+        "address": "23 RUE DE LE NOSTRE 76000 ROUEN",
+        "street": "23 RUE DE LE NOSTRE",
+        "postcode": "76000",
+        "city": "Rouen",
+        "insee": "76540",
+        "dept": "76",
+        "region": "28",
+        "lat": "49.4434347481506",
+        "lon": "1.08180984644149",
+        "creation": "2023-01-02",
+        "etat": "A",
+        "effectif": "NN",
+        "effectifLabel": "non renseigné",
+        "category": "PME",
+        "etabCount": 1,
+        "opposition": false,
+        "updated": "2026-12-07T10:05:28",
+        "geoScore": 0.9752999999999998,
+        "geoLabel": "23 Rue de le Nostre 76000 Rouen"
+      },
+      "market": {
+        "competitorsTotal": 184,
+        "sample": [
+          {
+            "siren": "793810326",
+            "name": "Atelier Delauany",
+            "address": "10 RUE SAINT GERVAIS 76000 ROUEN",
+            "creation": "2017-09-22"
+          },
+          {
+            "siren": "842904898",
+            "name": "Artisan Express",
+            "address": "43 RUE DE FONTENELLE 76000 ROUEN",
+            "creation": "2019-01-30"
+          },
+          {
+            "siren": "994943843",
+            "name": "Gustave Express",
+            "address": "80 RUE MICHEL RICHARD DELALANDE 76000 ROUEN",
+            "creation": "2026-04-02"
+          }
+        ],
+        "note": "unités légales 43.22A ayant au moins un établissement à 76000 (INSEE/RNE)",
+        "totalResults": 1
+      },
+      "why": "plomberie, 1 établissement, créé 2023 — cible prioritaire de l’offre",
+      "capturedAt": "2026-12-07T22:36:06.151Z"
+    },
+    {
+      "business": {
+        "siren": "402256499",
+        "siret": "40225649900029",
+        "name": "Tourmente Coiffure",
+        "legalName": "Tourmente Coiffure",
+        "naf": "96.02A",
+        "naf25": "96.21G",
+        "address": "42 RUE AUX OURS 76000 ROUEN",
+        "street": "42 RUE AUX OURS",
+        "postcode": "76000",
+        "city": "Rouen",
+        "insee": "76540",
+        "dept": "76",
+        "region": "28",
+        "lat": "49.4407795329335",
+        "lon": "1.09100679560144",
+        "creation": "1995-08-29",
+        "etat": "A",
+        "effectif": "01",
+        "effectifLabel": "1 à 2 salariés",
+        "category": "PME",
+        "etabCount": 1,
+        "opposition": false,
+        "updated": "2026-12-07T10:34:10",
+        "geoScore": 0.9759281818181816,
+        "geoLabel": "42 Rue aux Ours 76000 Rouen"
+      },
+      "market": {
+        "competitorsTotal": 580,
+        "sample": [
+          {
+            "siren": "402262752",
+            "name": "Franck Provost Salons",
+            "address": "CENTRE COMMERCIAL DOCKS 76 - 76047 ROU BOULEVARD FERDINAND DE LESSEPS 76000 ROUEN",
+            "creation": "2024-09-01"
+          },
+          {
+            "siren": "422907584",
+            "name": "SA DSL Finances",
+            "address": "LOCAL N247 CENTRE COMMERCIAL SAINT-SEVER 76000 ROUEN",
+            "creation": "2019-11-30"
+          },
+          {
+            "siren": "342980737",
+            "name": "Carpy SAS",
+            "address": "40 RUE ARMAND CARREL 76000 ROUEN",
+            "creation": "2011-07-28"
+          }
+        ],
+        "note": "unités légales 96.02A ayant au moins un établissement à 76000 (INSEE/RNE)",
+        "totalResults": 1
+      },
+      "why": "coiffure, rue commerçante dense — cible priorité 2",
+      "capturedAt": "2026-12-07T22:36:06.327Z"
+    },
+    {
+      "business": {
+        "siren": "811398684",
+        "siret": "81139868400019",
+        "name": "VH Plomberie",
+        "legalName": "VH Plomberie",
+        "naf": "43.22B",
+        "naf25": "43.22H",
+        "address": "11 RUE DU DONJON 76000 ROUEN",
+        "street": "11 RUE DU DONJON",
+        "postcode": "76000",
+        "city": "Rouen",
+        "insee": "76540",
+        "dept": "76",
+        "region": "28",
+        "lat": "49.4467003143302",
+        "lon": "1.09389061137421",
+        "creation": "2015-04-13",
+        "etat": "A",
+        "effectif": "02",
+        "effectifLabel": "3 à 5 salariés",
+        "category": "PME",
+        "etabCount": 1,
+        "opposition": true,
+        "updated": "2026-12-07T09:47:36",
+        "geoScore": 0.9691636363636362,
+        "geoLabel": "11 Rue du Donjon 76000 Rouen"
+      },
+      "market": {
+        "competitorsTotal": 121,
+        "sample": [
+          {
+            "siren": "301340584",
+            "name": "Savelys",
+            "address": "17 RUE JEAN ANGO 76000 ROUEN",
+            "creation": "2005-12-31"
+          },
+          {
+            "siren": "854800745",
+            "name": "Axima Contracting - Axima Actis - Axima Services-omega Concept-axima Seitha",
+            "address": "123 ROUTE DE DARNETAL 76000 ROUEN",
+            "creation": "1980-06-15"
+          },
+          {
+            "siren": "394629125",
+            "name": "Logista",
+            "address": "POLE DELTA BAT A 27 RUE JEAN PHILIPPE RAMEAU 76000 ROUEN",
+            "creation": "2016-06-01"
+          }
+        ],
+        "note": "unités légales 43.22B ayant au moins un établissement à 76000 (INSEE/RNE)",
+        "totalResults": 1
+      },
+      "why": "plomberie frappée d’opposition au démarchage — cas de contrôle conformité",
+      "capturedAt": "2026-12-07T22:36:06.508Z"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo — Visibilité locale · EX-COMPANY</title>
+<meta name="description" content="Démo publique EX-COMPANY : audit de présence locale noté, page locale générée avec JSON-LD, kit de fiche Google et réponses aux avis, à partir de données publiques réelles.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  <strong>DÉMO PUBLIQUE EX-COMPANY</strong> — identité des entreprises : données publiques réelles (INSEE/RNE, licence Etalab 2.0).
+  Note et avis d’exemple : <strong>fictifs</strong>, écrits pour la démonstration. Aucun client réel, aucun avis réel, aucune fiche Google consultée.
+</div>
+
+<header class="top">
+  <div class="brand">EX-COMPANY<span>· outil de production</span></div>
+  <h1>Visibilité locale, exécutée — pas promise</h1>
+  <p class="lede">
+    Saisissez un SIREN ou un nom d’entreprise : l’outil interroge l’<strong>API Recherche d’entreprises</strong> (INSEE/RNE),
+    mesure la pression concurrentielle sur le même code NAF et la même commune, produit un <strong>audit noté sur 100</strong>,
+    une <strong>page locale</strong> avec balisage <code>LocalBusiness</code>, un <strong>kit de fiche Google</strong> et les
+    <strong>réponses aux avis</strong>. Tout le calcul se fait dans votre navigateur : aucun serveur, aucun compte, aucun envoi de données.
+  </p>
+</header>
+
+<main class="layout">
+
+  <!-- ---------------------------------------------------------------- -->
+  <aside class="side">
+    <section class="card">
+      <h2>1 · Entreprise</h2>
+      <label class="lbl" for="preset">Cas de démonstration (données réelles du 07/12/2026)</label>
+      <select id="preset"></select>
+
+      <div class="row">
+        <input id="query" type="search" placeholder="SIREN (9 chiffres) ou nom d’entreprise" autocomplete="off" aria-label="SIREN ou nom d’entreprise">
+        <button id="analyse" class="btn btn-p" type="button">Analyser</button>
+      </div>
+      <p class="hint" id="source-hint">Chargement…</p>
+      <p class="err" id="err" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>2 · Ce que le client déclare</h2>
+      <p class="hint">
+        Google Business Profile n’a pas d’API publique : ces champs sont <em>déclarés</em> par le client, jamais mesurés.
+        L’audit affiche la source de chaque critère.
+      </p>
+
+      <div class="grid2">
+        <label class="fld">Téléphone
+          <input id="phone" type="tel" value="02 35 00 00 00" inputmode="tel">
+        </label>
+        <label class="fld">Jours d’ouverture / semaine
+          <input id="hoursDays" type="number" min="0" max="7" value="5">
+        </label>
+        <label class="fld">Photos publiées sur la fiche
+          <input id="photos" type="number" min="0" max="50" value="4">
+        </label>
+        <label class="fld">Description (caractères)
+          <input id="descriptionChars" type="number" min="0" max="750" value="180">
+        </label>
+        <label class="fld">Nombre d’avis
+          <input id="reviews" type="number" min="0" max="10000" value="12">
+        </label>
+        <label class="fld">Note moyenne / 5
+          <input id="rating" type="number" min="0" max="5" step="0.1" value="4.4">
+        </label>
+        <label class="fld">Avis auxquels le client a répondu
+          <input id="replied" type="number" min="0" max="10000" value="3">
+        </label>
+        <label class="fld">Adresse du site (si existant)
+          <input id="siteUrl" type="url" placeholder="https://…" value="">
+        </label>
+      </div>
+
+      <label class="chk"><input id="hasCategory" type="checkbox" checked> Catégorie principale renseignée</label>
+      <label class="chk"><input id="emergency" type="checkbox" checked> Intervention d’urgence proposée</label>
+    </section>
+
+    <section class="card muted">
+      <h2>Ce que cet outil ne fait pas</h2>
+      <ul class="tight">
+        <li>Aucune position Google mesurée : pas d’API gratuite, et scraper google.fr viole ses conditions.</li>
+        <li>Aucun avis réel lu : les avis affichés sont fictifs et étiquetés comme tels.</li>
+        <li>Aucune garantie de classement, aucun achat de mots-clés.</li>
+      </ul>
+    </section>
+  </aside>
+
+  <!-- ---------------------------------------------------------------- -->
+  <section class="main">
+    <div id="identity" class="identity"></div>
+    <div id="kpis" class="kpis"></div>
+
+    <nav class="tabs" role="tablist" aria-label="Livrables">
+      <button role="tab" data-tab="audit" class="tab active" aria-selected="true">Audit</button>
+      <button role="tab" data-tab="page" class="tab" aria-selected="false">Page locale</button>
+      <button role="tab" data-tab="fiche" class="tab" aria-selected="false">Fiche Google</button>
+      <button role="tab" data-tab="avis" class="tab" aria-selected="false">Avis</button>
+      <button role="tab" data-tab="jsonld" class="tab" aria-selected="false">JSON-LD</button>
+    </nav>
+
+    <div id="panel-audit" class="panel-tab" role="tabpanel"></div>
+    <div id="panel-page" class="panel-tab" role="tabpanel" hidden></div>
+    <div id="panel-fiche" class="panel-tab" role="tabpanel" hidden></div>
+    <div id="panel-avis" class="panel-tab" role="tabpanel" hidden></div>
+    <div id="panel-jsonld" class="panel-tab" role="tabpanel" hidden></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>
+    Moteur et interface : <code>web/engine.js</code>, <code>web/sources.js</code>, <code>web/app.js</code> — aucune dépendance,
+    aucun backend. Code source : <a href="https://github.com/pierreospro/ex-company" rel="noopener">github.com/pierreospro/ex-company</a>
+    (<code>products/presence-locale</code>). Sources de données : API Recherche d’entreprises (INSEE/RNE) et API Adresse (BAN), licence Etalab 2.0.
+  </p>
+  <p>Démo statique GitHub Pages. Coût d’exploitation : 0 € / mois.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
