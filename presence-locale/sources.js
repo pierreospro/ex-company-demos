@@ -39,29 +39,36 @@ export const EFFECTIF_LABELS = {
   '51': '2 000 à 4 999 salariés', '52': '5 000 à 9 999 salariés', '53': '10 000 salariés et plus',
 };
 
-export function normalizeBusiness(raw) {
+export function normalizeBusiness(raw, opts = {}) {
   if (!raw) throw new Error('aucun résultat');
   const s = raw.siege || {};
-  const adresse = s.adresse || '';
-  const street = [s.numero_voie, s.type_voie, s.libelle_voie].filter(Boolean).join(' ').trim() || adresse;
+  // L'API renvoie l'unité légale avec SON siège ; quand la recherche a été bornée à une
+  // commune, l'établissement présent dans cette commune est plus juste que le siège
+  // (ex. « boulangerie Rouen » : siège à Marcq-en-Barœul, établissement à Rouen).
+  const match = opts.insee
+    ? (raw.matching_etablissements || []).find((e) => String(e.commune) === String(opts.insee))
+    : null;
+  const place = match || s;
+  const adresse = place.adresse || s.adresse || '';
+  const street = [place.numero_voie, place.type_voie, place.libelle_voie].filter(Boolean).join(' ').trim() || adresse;
   const regionCode = s.region;
   return {
     siren: raw.siren || '',
-    siret: s.siret || '',
-    name: cleanName(s.nom_commercial || raw.nom_complet || ''),
+    siret: place.siret || s.siret || '',
+    name: cleanName((place.nom_commercial) || raw.nom_complet || ''),
     legalName: cleanName(raw.nom_complet || ''),
     naf: raw.activite_principale || s.activite_principale || '',
     naf25: raw.activite_principale_naf25 || '',
     address: adresse,
     street,
-    postcode: s.code_postal || '',
-    city: titleCity(s.libelle_commune || ''),
-    insee: s.commune || '',
+    postcode: place.code_postal || '',
+    city: titleCity(place.libelle_commune || ''),
+    insee: place.commune || '',
     dept: s.departement || '',
     region: regionCode || '',
-    lat: s.latitude || '',
-    lon: s.longitude || '',
-    creation: raw.date_creation || s.date_creation || '',
+    lat: place.latitude || '',
+    lon: place.longitude || '',
+    creation: raw.date_creation || place.date_creation || s.date_creation || '',
     etat: raw.etat_administratif || s.etat_administratif || 'A',
     effectif: raw.tranche_effectif_salarie || s.tranche_effectif_salarie || '',
     effectifLabel: EFFECTIF_LABELS[raw.tranche_effectif_salarie || s.tranche_effectif_salarie] || 'non renseigné',
@@ -70,6 +77,22 @@ export function normalizeBusiness(raw) {
     opposition: raw.opposition_diffusion_commerciale === true,
     updated: raw.date_mise_a_jour || '',
   };
+}
+
+/**
+ * Pertinence d'un résultat pour la saisie libre : nombre de mots de la requête présents
+ * dans le nom (sans accents). Sert à classer les homonymes — « lemarchand plomberie »
+ * ne doit pas proposer « Jean-Claude Lemarchand » avant « Lemarchand Plomberie ».
+ * Fonction pure.
+ */
+export function scoreNameMatch(business, query) {
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const words = norm(query).split(/\s+/).filter((w) => w.length >= 3);
+  if (!words.length) return 0;
+  const name = norm(`${business.name} ${business.legalName}`);
+  let score = words.reduce((n, w) => n + (name.includes(w) ? 1 : 0), 0);
+  if (words.every((w) => name.includes(w))) score += 2;
+  return score;
 }
 
 function cleanName(n) {
@@ -118,24 +141,115 @@ export async function geocodeScore(address, city) {
 /* ------------------------------------------------------------------ */
 
 /**
+ * Découpe une saisie libre « métier ville » / « nom » en { texte, postcode }.
+ * Fonction pure (testée hors ligne) : un code postal à 5 chiffres est extrait,
+ * le reste devient le texte cherché dans l'API.
+ */
+export function parseQuery(query) {
+  const raw = String(query || '').trim().replace(/\s+/g, ' ');
+  const pc = raw.match(/(?:^|\s)(\d{5})(?=\s|$)/);
+  const postcode = pc ? pc[1] : '';
+  const text = postcode ? raw.replace(postcode, ' ').replace(/\s+/g, ' ').trim() : raw;
+  return { text, postcode };
+}
+
+/**
+ * Résout une localité saisie à la main (« rouen ») en code commune INSEE via la BAN.
+ * Uniquement pour les recherches par nom : l'API Recherche d'entreprises classe par
+ * pertinence plein texte et renvoie sinon des homonymes à 800 km (constaté : « boulangerie
+ * rouen » → Châteaurenard). Retourne null plutôt que de deviner.
+ */
+export async function resolveCity(name) {
+  const q = String(name || '').trim();
+  if (q.length < 3) return null;
+  try {
+    const d = await getJSON(`${BAN}?q=${encodeURIComponent(q)}&type=municipality&limit=1`, { timeoutMs: 6000 });
+    const f = d.features && d.features[0];
+    if (!f || !f.properties || f.properties.type !== 'municipality') return null;
+    if (Number(f.properties.score) < 0.6) return null;
+    return { insee: f.properties.citycode, city: f.properties.city, score: Number(f.properties.score) };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Sépare les derniers mots de la saisie pour retrouver une commune.
+ * « boulangerie rouen » → { text: 'boulangerie', cityHint: 'rouen' }.
+ * Fonction pure : aucun réseau, testée hors ligne.
+ */
+export function splitCityHint(text, alreadyResolved = null) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (alreadyResolved) return { text: words.join(' '), cityHint: alreadyResolved };
+  if (words.length < 2) return { text: words.join(' '), cityHint: null };
+  for (let n = Math.min(2, words.length - 1); n >= 1; n--) {
+    const hint = words.slice(-n).join(' ');
+    if (hint.length >= 3) return { text: words.slice(0, -n).join(' '), cityHint: hint };
+  }
+  return { text: words.join(' '), cityHint: null };
+}
+
+/**
  * @param {string} query SIREN (9 chiffres) ou texte « métier ville » / « nom »
- * @param {string} [postcode] filtre de préférence (non appliqué côté API : tri local)
+ * @param {string} [postcode] code postal forcé par l'appelant
  */
 export async function resolveBusiness(query, postcode) {
   const q = String(query || '').trim();
   if (q.length < 3) throw new Error('saisir un SIREN (9 chiffres) ou un nom d’entreprise');
   const isSiren = /^\d{9}$/.test(q);
-  const url = `${API}?q=${encodeURIComponent(q)}&per_page=${isSiren ? 1 : 10}`;
-  const data = await getJSON(url);
+
+  if (isSiren) {
+    const data = await getJSON(`${API}?q=${encodeURIComponent(q)}&per_page=1`);
+    const results = data.results || [];
+    if (!results.length) throw new Error(`aucun établissement trouvé pour le SIREN ${q} (API INSEE)`);
+    const business = normalizeBusiness(results[0]);
+    if (business.siren !== q) {
+      throw new Error(`le SIREN ${q} n’a pas été trouvé à l’identique (réponse : ${business.siren || 'aucune'})`);
+    }
+    return { business, totalResults: 1, candidates: [business], filter: null };
+  }
+
+  // Recherche par nom : on essaie de borner à une commune, sinon les homonymes
+  // d'autres régions sortent en tête (l'API classe par pertinence plein texte).
+  const parsed = parseQuery(q);
+  let text = parsed.text || q;
+  let filter = parsed.postcode ? { type: 'code_postal', value: parsed.postcode } : null;
+
+  if (!filter) {
+    const probe = splitCityHint(text);
+    if (probe.cityHint) {
+      const geo = await resolveCity(probe.cityHint);
+      if (geo) {
+        filter = { type: 'code_commune', value: geo.insee, label: geo.city };
+        text = probe.text || text;
+      }
+    }
+  }
+
+  const params = new URLSearchParams({ q: text, per_page: '10' });
+  if (filter && filter.type === 'code_commune') params.set('code_commune', filter.value);
+  if (filter && filter.type === 'code_postal') params.set('code_postal', filter.value);
+  const data = await getJSON(`${API}?${params.toString()}`);
   const results = data.results || [];
   if (!results.length) throw new Error(`aucun établissement trouvé pour « ${q} » (API INSEE)`);
-  let picked = results[0];
-  if (!isSiren) {
-    const active = results.filter((r) => r.etat_administratif === 'A');
-    const pool = active.length ? active : results;
-    picked = (postcode && pool.find((r) => (r.siege || {}).code_postal === postcode)) || pool[0];
-  }
-  return { business: normalizeBusiness(picked), totalResults: data.total_results, candidates: results.map(normalizeBusiness) };
+
+  const active = results.filter((r) => r.etat_administratif === 'A');
+  const pool = active.length ? active : results;
+  const insee = filter && filter.type === 'code_commune' ? filter.value : '';
+  const forced = postcode || (filter && filter.type === 'code_postal' ? filter.value : '');
+  const candidates = pool
+    .map((r) => ({ raw: r, b: normalizeBusiness(r, { insee }) }))
+    .map((x, i) => ({ ...x, i, score: scoreNameMatch(x.b, text) }))
+    // Tri stable : pertinence sur le nom d'abord, ordre de l'API ensuite.
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .map((x) => x.b);
+  const exact = forced ? candidates.find((c) => c.postcode === forced) : null;
+  return {
+    business: exact || candidates[0],
+    totalResults: data.total_results,
+    candidates: candidates.slice(0, 10),
+    filter,
+  };
 }
 
 /**
@@ -194,13 +308,14 @@ export async function loadSnapshot(url = './data/snapshot.json') {
 export async function loadCase(query, postcode, { preferSnapshot = false } = {}) {
   if (!preferSnapshot) {
     try {
-      const { business, candidates, totalResults } = await resolveBusiness(query, postcode);
+      const { business, candidates, totalResults, filter } = await resolveBusiness(query, postcode);
       const geo = await geocodeScore(business.address, business.city);
       const market = await fetchMarket(business.naf, business.insee, business.postcode, business.siren);
       return {
         business: { ...business, geoScore: geo.score, geoLabel: geo.label },
         market: { ...market, totalResults },
         candidates,
+        filter,
         provenance: 'live',
         fetchedAt: new Date().toISOString(),
       };

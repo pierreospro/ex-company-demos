@@ -111,6 +111,7 @@ async function analyse(query) {
   try {
     const res = await loadCase(query);
     state.data = res;
+    state.query = query;
     render();
   } catch (e) {
     $('err').textContent = `Échec : ${e.message}. Essayez un SIREN à 9 chiffres (ex. 947870697) ou choisissez un cas ci-dessus.`;
@@ -135,6 +136,7 @@ function render() {
   state.out = out;
 
   renderSourceHint();
+  renderCandidates();
   renderIdentity(out);
   renderKpis(out);
   renderAudit(out);
@@ -149,12 +151,48 @@ function renderSourceHint() {
   const el = $('source-hint');
   if (provenance === 'live') {
     const t = fetchedAt ? new Date(fetchedAt).toLocaleTimeString('fr-FR') : '';
-    el.innerHTML = `<span class="badge ok">API INSEE en direct</span> identité, adresse, NAF et concurrence relues à ${esc(t)}.
+    const f = state.data.filter;
+    const filterTxt = f
+      ? ` Recherche bornée à ${f.type === 'code_commune' ? `la commune de ${esc(f.label || f.value)}` : `le code postal ${esc(f.value)}`}.`
+      : '';
+    el.innerHTML = `<span class="badge ok">API INSEE en direct</span> identité, adresse, NAF et concurrence relues à ${esc(t)}.${filterTxt}
       Géocodage BAN : score ${business.geoScore != null ? esc(Number(business.geoScore).toFixed(3)) : 'indisponible'}.`;
   } else {
     el.innerHTML = `<span class="badge warn">instantané du ${esc(fullDate(snapshotCapturedAt))}</span>
       API injoignable${liveError ? ` (${esc(liveError)})` : ''} : les données affichées viennent de l’instantané réel capturé le 07/12/2026.`;
   }
+}
+
+/**
+ * Liste de candidats pour une recherche par nom : l'API INSEE renvoie des homonymes
+ * et des enseignes d'autres régions, on ne choisit donc pas à la place de l'utilisateur
+ * sans le dire. Chaque ligne est analysable d'un clic, par SIREN.
+ */
+function renderCandidates() {
+  const box = $('candidates');
+  const q = String(state.query || '');
+  const list = (state.data && state.data.candidates) || [];
+  const isSiren = /^\d{9}$/.test(q.trim());
+  if (isSiren || list.length < 2) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const shown = list.slice(0, 6);
+  const picked = state.data.business && state.data.business.siren;
+  box.innerHTML = `
+    <p class="hint"><strong>${list.length} établissement${list.length > 1 ? 's' : ''} trouvé${list.length > 1 ? 's' : ''}</strong>
+      pour « ${esc(q)} » — vérifiez que c'est le bon avant de lire l'audit :</p>
+    <ul class="cand-list">
+      ${shown.map((c) => `
+        <li${c.siren === picked ? ' class="on"' : ''}>
+          <button type="button" data-siren="${esc(c.siren)}">
+            <strong>${esc(c.name || c.legalName)}</strong>
+            <span>${esc(c.city)}${c.postcode ? ` (${esc(c.postcode)})` : ''} · NAF ${esc(c.naf || 'n/d')} · SIREN ${esc(c.siren)}</span>
+          </button>
+        </li>`).join('')}
+    </ul>`;
+  box.hidden = false;
 }
 
 function renderIdentity(out) {
@@ -506,14 +544,21 @@ function bind() {
     const c = state.cases.find((x) => String(x.business.siren) === $('preset').value);
     if (!c) return;
     $('query').value = c.business.siren;
-    // Pour un cas de l'instantané, on affiche les données capturées immédiatement,
-    // puis on retente l'API en direct : l'interface ne reste jamais vide hors ligne.
+    state.query = c.business.siren;
     state.data = {
       business: c.business, market: c.market, provenance: 'snapshot',
       snapshotCapturedAt: state.snapshotCapturedAt,
     };
     render();
     analyse(c.business.siren);
+  });
+
+  // Choix explicite parmi les homonymes d'une recherche par nom.
+  $('candidates').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-siren]');
+    if (!b) return;
+    $('query').value = b.dataset.siren;
+    analyse(b.dataset.siren);
   });
 
   // Toute saisie déclarée recalcule le livrable (léger : uniquement des fonctions pures).
