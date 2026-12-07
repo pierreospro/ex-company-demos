@@ -125,13 +125,16 @@ function scoreReviews(d) {
 
 const FIX_LIBRARY = {
   legal: (b) => (b.etat !== 'A' ? 'Vérifier l’état administratif de l’établissement au registre avant toute dépense de visibilité.' : 'Compléter la fiche avec le SIREN et l’adresse exacte du registre (une adresse divergente pénalise la carte).'),
-  nap: (d) => (!d.phone ? 'Ajouter un numéro de téléphone unique, identique sur la fiche, la page et les annuaires.' : !d.sameAddress ? 'Aligner l’adresse de la fiche sur l’adresse du registre INSEE (numéro + voie + code postal).' : 'Créer une page à son nom : la fiche sans page perd les clics qui ne restent pas sur Google.'),
+  // Toutes les fonctions reçoivent (b, m, d) : les correctifs qui portent sur des
+  // champs DÉCLARÉS doivent lire `d` (le 3e argument), jamais `b`. Le bug corrigé ici :
+  // une signature `(d) =>` recevait `b` et affichait « actuellement 0 caractère ».
+  nap: (b, m, d) => (!d.phone ? 'Ajouter un numéro de téléphone unique, identique sur la fiche, la page et les annuaires.' : !d.sameAddress ? 'Aligner l’adresse de la fiche sur l’adresse du registre INSEE (numéro + voie + code postal).' : 'Créer une page à son nom : la fiche sans page perd les clics qui ne restent pas sur Google.'),
   density: (b, m) => `Se positionner sur les requêtes de niche plutôt que sur « ${familyFor(b.naf).metier.toLowerCase()} ${b.city} » (${m.competitorsTotal || '?'} concurrents) : urgence, quartier, spécialité.`,
   seniority: (b) => `Mettre en avant l’ancienneté (${b.creation ? `depuis ${b.creation.slice(0, 4)}` : 'date à confirmer'}) sur la page et dans la description de la fiche : c’est l’argument de réassurance le moins exploité.`,
-  hours: (d) => `${d.hoursDays < 7 ? 'Renseigner les 7 jours d’ouverture (y compris fermé), horaires spéciaux et jours fériés.' : 'Vérifier les horaires spéciaux et les périodes de fermeture (congés, jours fériés).'}`,
-  photos: (d) => `Ajouter ${Math.max(0, 10 - (Number(d.photos) || 0))} photo(s) : extérieur, intérieur, équipe, réalisations. Nommer les fichiers « ${'metier-ville-1.jpg'} ».`,
-  description: (d) => `Rédiger une description de 750 caractères maximum (actuellement ${Number(d.descriptionChars) || 0}) et fixer la catégorie principale.`,
-  reviews: (d) => `${Number(d.replied) || 0 < Number(d.reviews) ? `Répondre aux ${Number(d.reviews) - (Number(d.replied) || 0)} avis sans réponse (dont les négatifs, dans les 48 h).` : 'Installer une routine de demande d’avis après chaque intervention (QR code + SMS type).'}`,
+  hours: (b, m, d) => `${Number(d.hoursDays) < 7 ? 'Renseigner les 7 jours d’ouverture (y compris fermé), horaires spéciaux et jours fériés.' : 'Vérifier les horaires spéciaux et les périodes de fermeture (congés, jours fériés).'}`,
+  photos: (b, m, d) => `Ajouter ${Math.max(0, 10 - (Number(d.photos) || 0))} photo(s) : extérieur, intérieur, équipe, réalisations. Nommer les fichiers « ${'metier-ville-1.jpg'} ».`,
+  description: (b, m, d) => `Rédiger une description de 750 caractères maximum (actuellement ${Number(d.descriptionChars) || 0}) et fixer la catégorie principale.`,
+  reviews: (b, m, d) => `${(Number(d.replied) || 0) < (Number(d.reviews) || 0) ? `Répondre aux ${(Number(d.reviews) || 0) - (Number(d.replied) || 0)} avis sans réponse (dont les négatifs, dans les 48 h).` : 'Installer une routine de demande d’avis après chaque intervention (QR code + SMS type).'}`,
 };
 
 /**
@@ -457,7 +460,7 @@ export function gbpDescription(b, d) {
   parts.push('Appelez-nous ou demandez un rendez-vous : nous répondons sous 24 heures ouvrées.');
   let txt = parts.join(' ');
   if (txt.length < 520) {
-    txt += ` Nous travaillons avec des ${fam.attributes.slice(0, 3).join(', ').toLowerCase()}. Chaque demande reçoit un devis écrit, détaillé et sans engagement.`;
+    txt += ` Prestations complémentaires : ${fam.attributes.slice(0, 3).join(' · ').toLowerCase()}. Chaque demande reçoit un devis écrit, détaillé et sans engagement.`;
   }
   txt = trimTo(txt, 750);
   return txt;

@@ -193,7 +193,7 @@ export function splitCityHint(text, alreadyResolved = null) {
  * @param {string} query SIREN (9 chiffres) ou texte « métier ville » / « nom »
  * @param {string} [postcode] code postal forcé par l'appelant
  */
-export async function resolveBusiness(query, postcode) {
+export async function resolveBusiness(query, postcode, opts = {}) {
   const q = String(query || '').trim();
   if (q.length < 3) throw new Error('saisir un SIREN (9 chiffres) ou un nom d’entreprise');
   const isSiren = /^\d{9}$/.test(q);
@@ -202,11 +202,14 @@ export async function resolveBusiness(query, postcode) {
     const data = await getJSON(`${API}?q=${encodeURIComponent(q)}&per_page=1`);
     const results = data.results || [];
     if (!results.length) throw new Error(`aucun établissement trouvé pour le SIREN ${q} (API INSEE)`);
-    const business = normalizeBusiness(results[0]);
+    // Un SIREN peut couvrir plusieurs établissements : si une commune a été choisie
+    // (clic sur un homonyme), on décrit celui de cette commune, pas le siège.
+    const business = normalizeBusiness(results[0], { insee: opts.insee });
     if (business.siren !== q) {
       throw new Error(`le SIREN ${q} n’a pas été trouvé à l’identique (réponse : ${business.siren || 'aucune'})`);
     }
-    return { business, totalResults: 1, candidates: [business], filter: null };
+    const filter = opts.insee ? { type: 'code_commune', value: opts.insee, label: opts.label || '' } : null;
+    return { business, totalResults: 1, candidates: [business], filter };
   }
 
   // Recherche par nom : on essaie de borner à une commune, sinon les homonymes
