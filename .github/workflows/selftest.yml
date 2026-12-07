@@ -1,0 +1,21 @@
+name: selftest
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils disponibles dans le runner
+        run: |
+          echo "runner=$(uname -srm)"
+          python3 --version
+          node --version
+          git --version
+      - name: Verifier le site statique
+        run: |
+          test -f index.html
+          test -f status.json
+          echo "index.html et status.json presents"
