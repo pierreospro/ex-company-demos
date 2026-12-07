@@ -1,8 +1,9 @@
 {
   "societe": "EX-COMPANY",
-  "objet": "preuve de publication GitHub Pages — test execute par eng-ex (audit infra)",
-  "genere_le": "2026-12-07T20:12:00Z",
-  "nonce": "audit-t22089a9a-20261207T2012Z",
+  "objet": "preuve de publication GitHub Pages — test execute par eng-ex (audit infra), seconde passe",
+  "genere_le": "2026-12-07T20:32:00Z",
+  "nonce": "audit-t22089a9a-run17-20261207T2032Z",
   "publie_par": "eng-ex",
-  "memoire": "ce fichier est pousse sur la branche master du depot public ex-company-demos; sa presence a l URL github.io prouve la chaine push -> build Pages -> site public"
+  "memoire": "ce fichier est pousse sur la branche master du depot public ex-company-demos; sa presence a l URL github.io prouve la chaine push -> build Pages -> site public",
+  "procedure": "1) depot public 2) branche master, racine 3) gh api -X POST repos/<owner>/<repo>/pages -f 'source[branch]=master' -f 'source[path]=/' 4) attendre status=built 5) curl l URL"
 }
