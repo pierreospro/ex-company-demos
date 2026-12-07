@@ -1,7 +1,8 @@
 {
   "societe": "EX-COMPANY",
-  "objet": "preuve de publication GitHub Pages",
-  "genere_le": "2026-12-07T19:55:00Z",
+  "objet": "preuve de publication GitHub Pages — test execute par eng-ex (audit infra)",
+  "genere_le": "2026-12-07T20:12:00Z",
+  "nonce": "audit-t22089a9a-20261207T2012Z",
   "publie_par": "eng-ex",
-  "memoire": "ce fichier est pousse sur la branche master du depot public ex-company-demos; sa presence sur l URL github.io prouve la chaine push -> build Pages -> site public"
+  "memoire": "ce fichier est pousse sur la branche master du depot public ex-company-demos; sa presence a l URL github.io prouve la chaine push -> build Pages -> site public"
 }
