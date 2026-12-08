@@ -1,0 +1,411 @@
+{
+  "document": {
+    "kind": "audit-presence-locale",
+    "demo": true,
+    "client_label": "Tourmente Coiffure — 42 RUE AUX OURS 76000 ROUEN",
+    "generated_at_utc": "2026-12-08T10:54:06Z",
+    "source_fixture": "test/fixtures/402256499.json",
+    "declared_fields": "scripts/livrable-declared.example.json"
+  },
+  "business": {
+    "siren": "402256499",
+    "siret": "40225649900029",
+    "name": "Tourmente Coiffure",
+    "legalName": "Tourmente Coiffure",
+    "naf": "96.02A",
+    "naf25": "96.21G",
+    "address": "42 RUE AUX OURS 76000 ROUEN",
+    "street": "42 RUE AUX OURS",
+    "postcode": "76000",
+    "city": "Rouen",
+    "insee": "76540",
+    "dept": "76",
+    "region": "28",
+    "lat": "49.4407795329335",
+    "lon": "1.09100679560144",
+    "creation": "1995-08-29",
+    "etat": "A",
+    "effectif": "01",
+    "effectifLabel": "1 à 2 salariés",
+    "category": "PME",
+    "etabCount": 1,
+    "opposition": false,
+    "updated": "2026-12-07T10:34:10",
+    "geoScore": 0.9759281818181816,
+    "geoLabel": "42 Rue aux Ours 76000 Rouen"
+  },
+  "market": {
+    "competitorsTotal": 580,
+    "sample": [
+      {
+        "siren": "402262752",
+        "name": "Franck Provost Salons",
+        "address": "CENTRE COMMERCIAL DOCKS 76 - 76047 ROU BOULEVARD FERDINAND DE LESSEPS 76000 ROUEN",
+        "creation": "2024-09-01"
+      },
+      {
+        "siren": "422907584",
+        "name": "SA DSL Finances",
+        "address": "LOCAL N247 CENTRE COMMERCIAL SAINT-SEVER 76000 ROUEN",
+        "creation": "2019-11-30"
+      },
+      {
+        "siren": "342980737",
+        "name": "Carpy SAS",
+        "address": "40 RUE ARMAND CARREL 76000 ROUEN",
+        "creation": "2011-07-28"
+      }
+    ],
+    "note": "unités légales 96.02A ayant au moins un établissement à 76000 (INSEE/RNE)",
+    "totalResults": 1
+  },
+  "declared": {
+    "businessName": "",
+    "phone": "02 61 91 00 00",
+    "email": "",
+    "website": "",
+    "siteUrl": "",
+    "sameAddress": true,
+    "hoursDays": 5,
+    "openTime": "08:00",
+    "closeTime": "19:00",
+    "photos": 4,
+    "descriptionChars": 180,
+    "hasCategory": true,
+    "reviews": 12,
+    "rating": 4.4,
+    "replied": 3,
+    "emergency": true
+  },
+  "audit": {
+    "score": 61.7,
+    "band": "fragile",
+    "criteria": [
+      {
+        "id": "legal",
+        "label": "Identité légale et adresse vérifiables",
+        "weight": 14,
+        "source": "api",
+        "sourceLabel": "API publique",
+        "score": 10,
+        "points": 14,
+        "max": 14,
+        "evidence": "SIREN 402256499 actif · adresse 42 RUE AUX OURS 76000 ROUEN · géocodage BAN 0.976"
+      },
+      {
+        "id": "nap",
+        "label": "Cohérence nom / adresse / téléphone (NAP)",
+        "weight": 12,
+        "source": "declare",
+        "sourceLabel": "déclaré",
+        "score": 8,
+        "points": 9.6,
+        "max": 12,
+        "evidence": "téléphone renseigné · adresse identique au registre · aucune page web"
+      },
+      {
+        "id": "density",
+        "label": "Pression concurrentielle locale",
+        "weight": 14,
+        "source": "api",
+        "sourceLabel": "API publique",
+        "score": 1,
+        "points": 1.4,
+        "max": 14,
+        "evidence": "580 unités légales en 96.02A avec au moins un établissement à Rouen (référence de calibrage : 400)."
+      },
+      {
+        "id": "seniority",
+        "label": "Ancienneté de l’établissement",
+        "weight": 8,
+        "source": "api",
+        "sourceLabel": "API publique",
+        "score": 10,
+        "points": 8,
+        "max": 8,
+        "evidence": "créé le 1995-08-29 (31.3 an(s)) — l’ancienneté rassure mais ne classe pas."
+      },
+      {
+        "id": "hours",
+        "label": "Horaires renseignés et à jour",
+        "weight": 12,
+        "source": "declare",
+        "sourceLabel": "déclaré",
+        "score": 7.1,
+        "points": 8.5,
+        "max": 12,
+        "evidence": "5/7 jours d’ouverture renseignés sur la fiche."
+      },
+      {
+        "id": "photos",
+        "label": "Photos récentes (10 minimum)",
+        "weight": 10,
+        "source": "declare",
+        "sourceLabel": "déclaré",
+        "score": 4,
+        "points": 4,
+        "max": 10,
+        "evidence": "4 photo(s) publiée(s) sur la fiche (cible : 10)."
+      },
+      {
+        "id": "description",
+        "label": "Description et catégorie renseignées",
+        "weight": 10,
+        "source": "declare",
+        "sourceLabel": "déclaré",
+        "score": 5.4,
+        "points": 5.4,
+        "max": 10,
+        "evidence": "180/750 caractères de description, catégorie principale définie."
+      },
+      {
+        "id": "reviews",
+        "label": "Avis : volume, note et taux de réponse",
+        "weight": 20,
+        "source": "declare",
+        "sourceLabel": "déclaré",
+        "score": 5.4,
+        "points": 10.8,
+        "max": 20,
+        "evidence": "12 avis, note 4.4/5, 3 réponse(s) publiée(s) sur 12."
+      }
+    ],
+    "fixes": [
+      {
+        "rank": 1,
+        "id": "density",
+        "gain": 12.6,
+        "text": "Se positionner sur les requêtes de niche plutôt que sur « coiffeur Rouen » (580 concurrents) : urgence, quartier, spécialité.",
+        "criterion": "Pression concurrentielle locale"
+      },
+      {
+        "rank": 2,
+        "id": "reviews",
+        "gain": 9.2,
+        "text": "Répondre aux 9 avis sans réponse (dont les négatifs, dans les 48 h).",
+        "criterion": "Avis : volume, note et taux de réponse"
+      },
+      {
+        "rank": 3,
+        "id": "photos",
+        "gain": 6,
+        "text": "Ajouter 6 photo(s) : extérieur, intérieur, équipe, réalisations. Nommer les fichiers « metier-ville-1.jpg ».",
+        "criterion": "Photos récentes (10 minimum)"
+      },
+      {
+        "rank": 4,
+        "id": "description",
+        "gain": 4.6,
+        "text": "Rédiger une description de 750 caractères maximum (actuellement 180) et fixer la catégorie principale.",
+        "criterion": "Description et catégorie renseignées"
+      },
+      {
+        "rank": 5,
+        "id": "hours",
+        "gain": 3.5,
+        "text": "Renseigner les 7 jours d’ouverture (y compris fermé), horaires spéciaux et jours fériés.",
+        "criterion": "Horaires renseignés et à jour"
+      },
+      {
+        "rank": 6,
+        "id": "nap",
+        "gain": 2.4,
+        "text": "Créer une page à son nom : la fiche sans page perd les clics qui ne restent pas sur Google.",
+        "criterion": "Cohérence nom / adresse / téléphone (NAP)"
+      },
+      {
+        "rank": 7,
+        "id": "geo-jsonld",
+        "gain": 0,
+        "criterion": "Balisage",
+        "text": "Publier la page générée avec son balisage LocalBusiness (JSON-LD) : c’est ce qui relie la page à la fiche."
+      },
+      {
+        "rank": 8,
+        "id": "queries",
+        "gain": 0,
+        "criterion": "Mesure",
+        "text": "Mesurer la position sur les 5 requêtes locales avant/après (manuellement dans un navigateur sans historique : aucune API gratuite ne le permet)."
+      }
+    ],
+    "measuredAt": "2026-12-08",
+    "notMeasured": [
+      {
+        "id": "google-position",
+        "label": "Position sur les 5 requêtes locales et 3 concurrents nommés",
+        "why": "Aucune API gratuite : Google Business Profile n’a pas d’accès public, et le scraping de google.fr viole ses conditions. Cette mesure se fait à la main au J+1 (voir dossier client)."
+      },
+      {
+        "id": "google-rating",
+        "label": "Note et volume d’avis réellement publiés sur Google",
+        "why": "Non récupérable sans accès gestionnaire à la fiche : les chiffres saisis ici sont ceux que le client déclare."
+      }
+    ],
+    "weightsTotal": 100
+  },
+  "kit": {
+    "description": "Tourmente Coiffure est un coiffeur installé à Rouen depuis 1995. Nous intervenons pour : coupe femme, coupe homme, coloration, balayage, soin capillaire, chignon mariage. Dépannage rapide et devis gratuit avant toute intervention. Zone d’intervention : Rouen et les communes voisines (76). 42 RUE AUX OURS 76000 ROUEN. Appelez-nous ou demandez un rendez-vous : nous répondons sous 24 heures ouvrées. Prestations complémentaires : sur rendez-vous · sans rendez-vous · cartes acceptées. Chaque demande reçoit un devis écrit, détaillé et sans engagement.",
+    "descriptionLength": 551,
+    "descriptionMax": 750,
+    "primaryCategory": "Coiffeur",
+    "secondaryCategories": [
+      "Salon de coiffure",
+      "Barbier",
+      "Salon de coiffure pour hommes"
+    ],
+    "attributes": [
+      "Sur rendez-vous",
+      "Sans rendez-vous",
+      "Cartes acceptées",
+      "Accès PMR",
+      "Wi-Fi gratuit",
+      "Réservation en ligne",
+      "Produits bio",
+      "Salon mixte",
+      "Paiement mobile",
+      "Parking à proximité"
+    ],
+    "services": [
+      "Coupe femme",
+      "Coupe homme",
+      "Coloration",
+      "Balayage",
+      "Soin capillaire",
+      "Chignon mariage",
+      "Coupe enfant",
+      "Brushing",
+      "Lissage",
+      "Extension"
+    ],
+    "website": "à définir (hébergement client ou Cloudflare Pages)",
+    "phone": "02 61 91 00 00",
+    "appointmentUrl": "à définir",
+    "photos": [
+      {
+        "slot": 1,
+        "subject": "Devanture du salon",
+        "filename": "tourmente-coiffure-coiffeur-rouen-01.jpg",
+        "alt": "Coiffeur à Rouen — Devanture du salon"
+      },
+      {
+        "slot": 2,
+        "subject": "Intérieur et fauteuils",
+        "filename": "tourmente-coiffure-coiffeur-rouen-02.jpg",
+        "alt": "Coiffeur à Rouen — Intérieur et fauteuils"
+      },
+      {
+        "slot": 3,
+        "subject": "Avant/après coloration",
+        "filename": "tourmente-coiffure-coiffeur-rouen-03.jpg",
+        "alt": "Coiffeur à Rouen — Avant/après coloration"
+      },
+      {
+        "slot": 4,
+        "subject": "Équipe du salon",
+        "filename": "tourmente-coiffure-coiffeur-rouen-04.jpg",
+        "alt": "Coiffeur à Rouen — Équipe du salon"
+      },
+      {
+        "slot": 5,
+        "subject": "Détail d’une coupe",
+        "filename": "tourmente-coiffure-coiffeur-rouen-05.jpg",
+        "alt": "Coiffeur à Rouen — Détail d’une coupe"
+      },
+      {
+        "slot": 6,
+        "subject": "Espace d’attente",
+        "filename": "tourmente-coiffure-coiffeur-rouen-06.jpg",
+        "alt": "Coiffeur à Rouen — Espace d’attente"
+      },
+      {
+        "slot": 7,
+        "subject": "Produits utilisés",
+        "filename": "tourmente-coiffure-coiffeur-rouen-07.jpg",
+        "alt": "Coiffeur à Rouen — Produits utilisés"
+      },
+      {
+        "slot": 8,
+        "subject": "Ambiance en fin de journée",
+        "filename": "tourmente-coiffure-coiffeur-rouen-08.jpg",
+        "alt": "Coiffeur à Rouen — Ambiance en fin de journée"
+      },
+      {
+        "slot": 9,
+        "subject": "Cabine de soin",
+        "filename": "tourmente-coiffure-coiffeur-rouen-09.jpg",
+        "alt": "Coiffeur à Rouen — Cabine de soin"
+      },
+      {
+        "slot": 10,
+        "subject": "Façade de la rue",
+        "filename": "tourmente-coiffure-coiffeur-rouen-10.jpg",
+        "alt": "Coiffeur à Rouen — Façade de la rue"
+      }
+    ],
+    "posts": [
+      {
+        "slot": 1,
+        "date": "2027-01-05",
+        "month": "janvier",
+        "body": "Janvier — Bonnes résolutions, soins de janvier. Tourmente Coiffure — au 02 61 91 00 00 à Rouen. Sur rendez-vous · devis gratuit.",
+        "cta": "Appeler"
+      },
+      {
+        "slot": 2,
+        "date": "2027-02-05",
+        "month": "février",
+        "body": "Février — Retour sur un chantier récent, en toute transparence. Tourmente Coiffure — au 02 61 91 00 00 à Rouen. Sur rendez-vous · devis gratuit.",
+        "cta": "En savoir plus"
+      },
+      {
+        "slot": 3,
+        "date": "2027-03-05",
+        "month": "mars",
+        "body": "Mars — Les questions qu’on nous pose le plus souvent au téléphone. Tourmente Coiffure — au 02 61 91 00 00 à Rouen. Sur rendez-vous · devis gratuit.",
+        "cta": "Appeler"
+      },
+      {
+        "slot": 4,
+        "date": "2027-04-05",
+        "month": "avril",
+        "body": "Avril — Préparer l’été, balayage. Tourmente Coiffure — au 02 61 91 00 00 à Rouen. Sur rendez-vous · devis gratuit.",
+        "cta": "En savoir plus"
+      }
+    ],
+    "queries": [
+      "coiffeur Rouen",
+      "salon de coiffure Rouen",
+      "coiffeur pas cher Rouen",
+      "balayage Rouen",
+      "barbier Rouen"
+    ]
+  },
+  "replies": [
+    {
+      "reviewId": 1,
+      "rating": 5,
+      "reply": "Merci Claire pour ce retour. Merci d’avoir souligné notre réactivité sur la fuite : c’est exactement ce que nous visons sur les urgences. Sur le prix, tout écart avec le devis doit être expliqué avant la facture — nous vous recontactons pour reprendre le détail ligne par ligne. Le chantier laissé propre fait partie de la prestation, merci de l’avoir remarqué. Bien à vous, Tourmente Coiffure — Rouen."
+    },
+    {
+      "reviewId": 2,
+      "rating": 4,
+      "reply": "Merci Karim pour ce retour. Nous notons le délai : c’est un point sur lequel nous nous améliorons, et vos remarques nous aident à tenir les créneaux annoncés. Sur le prix, tout écart avec le devis doit être expliqué avant la facture — nous vous recontactons pour reprendre le détail ligne par ligne. Bien à vous, Tourmente Coiffure — Rouen."
+    },
+    {
+      "reviewId": 3,
+      "rating": 2,
+      "reply": "Bonjour Sylvie, merci d’avoir pris le temps de nous écrire — et désolé que la prestation n’ait pas été à la hauteur. Sur le prix, tout écart avec le devis doit être expliqué avant la facture — nous vous recontactons pour reprendre le détail ligne par ligne. Merci pour ce retour sur l’accueil et les explications : nous prenons le temps de détailler le devis, même par téléphone. Tourmente Coiffure vous recontacte directement pour en parler. Vous pouvez aussi nous appeler : c’est le plus rapide."
+    },
+    {
+      "reviewId": 4,
+      "rating": 5,
+      "reply": "Merci Thomas pour ce retour. Le chantier laissé propre fait partie de la prestation, merci de l’avoir remarqué. Merci pour ce retour sur l’accueil et les explications : nous prenons le temps de détailler le devis, même par téléphone. Bien à vous, Tourmente Coiffure — Rouen."
+    },
+    {
+      "reviewId": 5,
+      "rating": 3,
+      "reply": "Merci Nadia pour votre retour, y compris sur ce qui peut être amélioré. Nous notons le délai : c’est un point sur lequel nous nous améliorons, et vos remarques nous aident à tenir les créneaux annoncés. Sur le prix, tout écart avec le devis doit être expliqué avant la facture — nous vous recontactons pour reprendre le détail ligne par ligne. Tourmente Coiffure vous recontacte directement pour en parler. Vous pouvez aussi nous appeler : c’est le plus rapide."
+    }
+  ],
+  "generatedAt": "2026-12-08"
+}
