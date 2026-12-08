@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-08T10:29:33Z",
+ "genere": "2026-12-08T10:54:06Z",
  "methode": {
   "detail": "une requête par page Maps centrée sur l'adresse de l'établissement, défilement du panneau de résultats, capture PNG avec bandeau horodaté et empreinte SHA-256 consignée dans state/releves/",
   "limite": "l'ordre du pack local varie d'une session à l'autre : deux relevés ne se comparent pas comme une progression certaine",
@@ -42,6 +42,14 @@
      "nb_resultats_listes": 3,
      "raison": "affichage limité de Google Maps : 3 résultats seulement, bandeau « Vous voyez un affichage limité de Google Maps » après une série de requêtes depuis la même IP — liste tronquée, position non mesurable",
      "requete": "barbier Rouen"
+    },
+    {
+     "capture": "state/captures/402256499/2026-12/coiffeur-rouen-2.jpg",
+     "capture_at_utc": "2026-12-08T09:31:36Z",
+     "capture_sha256_consigne": "3fa6c4337cedbca4cac2c12214d00bde72efd9b7d0a1a6422396485dfafec9b2",
+     "nb_resultats_listes": 61,
+     "raison": "requête identique à « coiffeur Rouen » à la casse près, mesurée deux fois le même jour : seule la mesure la plus récente (2026-12-08T09:34:14Z, position 25) est conservée. Cette seconde mesure (position 32 sur 61 résultats examinés) n'est ni affichée ni comptée comme une requête distincte : l'écart entre deux mesures de la même requête illustre la variabilité du pack local, il n'est pas une progression.",
+     "requete": "coiffeur rouen"
     }
    ],
    "requetes": [
@@ -114,21 +122,21 @@
      "utc": "2026-12-08T09:34:14Z"
     },
     {
-     "capture": "coiffeur-rouen-2.jpg",
+     "capture": "balayage-rouen.jpg",
      "fiche": "XAVIER TOURMENTE - Maison de Coiffure",
-     "nb_examines": 61,
+     "nb_examines": 60,
      "nominative": false,
-     "position": 32,
-     "requete": "coiffeur rouen",
-     "sha256": "3fa6c4337cedbca4cac2c12214d00bde72efd9b7d0a1a6422396485dfafec9b2",
+     "position": 56,
+     "requete": "balayage rouen",
+     "sha256": "0bf9f9e1d5d3202c6fe697e66c2551094f362c69ed6c4ae098897ee7a2f77521",
      "statut": "mesuree",
      "top3": [
-      "Coiffeur Chez Max Gold - Rouen",
-      "PROJECTYON - Rouen",
-      "L'Atelier du ciseau - Rouen Constantine"
+      "Charles-Edouard Masson - Le salon",
+      "By Me",
+      "Steeve et Sabrina"
      ],
-     "url": "https://www.google.com/maps/search/coiffeur%20rouen/@49.4408,1.0910,14z?hl=fr&gl=FR",
-     "utc": "2026-12-08T09:31:36Z"
+     "url": "https://www.google.com/maps/search/balayage%20rouen/@49.4408,1.0910,14z?hl=fr&gl=FR",
+     "utc": "2026-12-08T10:46:14Z"
     }
    ],
    "session": "sans compte Google, cookies refusés, viewport 1280x900",
