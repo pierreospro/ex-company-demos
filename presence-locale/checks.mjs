@@ -150,6 +150,18 @@ if (!existsSync(positionsPath)) {
   }
 }
 
+/* 6. Affirmation publique sur la position : la page ne peut pas dire « aucune position
+   mesurée » quand data/positions.json en publie. Défaut relevé le 08/12/2026 — la démo
+   affichait un bloc « Mesuré » et, dans le même écran, « Aucune position Google mesurée ». */
+if (positionsMesurees > 0) {
+  if (/aucune position (google )?mesur/i.test(html)) {
+    fail.push(`la page affirme « aucune position mesurée » alors que data/positions.json en publie ${positionsMesurees}`);
+  }
+  if (!/relev[ée][^.]{0,30}horodat/i.test(html)) {
+    fail.push('la page ne dit pas que la position vient d’un relevé horodaté alors qu’elle en publie');
+  }
+}
+
 if (fail.length) {
   for (const f of fail) console.error(`ERREUR ${f}`);
   process.exit(1);

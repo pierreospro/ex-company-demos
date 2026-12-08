@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-08T09:36:23Z",
+ "genere": "2026-12-08T10:09:00Z",
  "methode": {
   "detail": "une requête par page Maps centrée sur l'adresse de l'établissement, défilement du panneau de résultats, capture PNG avec bandeau horodaté et empreinte SHA-256 consignée dans state/releves/",
   "limite": "l'ordre du pack local varie d'une session à l'autre : deux relevés ne se comparent pas comme une progression certaine",
@@ -257,7 +257,7 @@
      "nominative": false,
      "position": null,
      "requete": "plombier rouen",
-     "sha256": "fa76e2e87d84337957ef5166037e62ab01402af2da77c61a7491fa610d068f3a",
+     "sha256": "b857236fc9c64b52ff4b0bb6c58d92afd7c6bf9859323e8c840170c6b0a3203c",
      "statut": "absente",
      "top3": [
       "Artisan Plombier Rouen Métropole (APRM)",
@@ -265,7 +265,7 @@
       "CR Plomberie Rouen"
      ],
      "url": "https://www.google.com/maps/search/plombier%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
-     "utc": "2026-12-08T09:24:03Z"
+     "utc": "2026-12-08T09:58:25Z"
     },
     {
      "capture": "depannage-plomberie-rouen.jpg",
