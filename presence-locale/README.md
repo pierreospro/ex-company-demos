@@ -82,6 +82,13 @@ node scripts/serve.mjs 8787        # http://127.0.0.1:8787/
 # Tests unitaires du moteur et de la normalisation (32 tests, 0 échec)
 node --test test/
 
+# Contrôles statiques des fichiers publiés : références cassées, imports ES,
+# ressources externes, secrets (c'est ce que la CI du dépôt public exécute)
+node checks.mjs
+
+# Moteur tel qu'il est déployé : 8 invariants sur une entreprise synthétique
+node selftest.mjs
+
 # Vérification de bout en bout, hors ligne (3 établissements réels figés)
 node scripts/e2e.mjs
 
@@ -202,6 +209,7 @@ production des photos et la mesure manuelle des positions (§5).
 | CI du dépôt public | `gh run list -R pierreospro/ex-company-demos` | workflow `selftest` : `completed success` à chaque push |
 | Rendu navigateur, API en direct | ouverture réelle de l'URL, SIREN saisi | « API INSEE en direct … relues à 00:08:58 », BAN 0.975, audit 60,3/100, page générée, JSON-LD re-parsé 8/8 |
 | Garde-fou opposition | SIREN 811398684 | « prospection interdite (opposition au démarchage) » affiché, aucune action de contact proposée |
+| Double soumission (course réseau) | deux requêtes lancées à 200 ms d'intervalle, puis clic pendant le chargement initial | la **dernière** requête gagne dans les deux cas (jeton `state.reqSeq` dans `app.js`) ; l'audit affiché correspond toujours au champ visible |
 
-Ces six contrôles ont été exécutés par `eng-ex` dans la session du 08/12/2026 ; les sorties brutes sont
+Ces sept contrôles ont été exécutés par `eng-ex` dans la session du 08/12/2026 ; les sorties brutes sont
 citées dans le commentaire de la tâche kanban `t_c95c35ae`.
