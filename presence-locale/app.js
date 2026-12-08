@@ -20,6 +20,7 @@ const state = {
   out: null,         // deliverable
   copy: new Map(),   // clé -> texte à copier
   cases: [],
+  reqSeq: 0,         // jeton d'ordre : seule la dernière analyse lancée a le droit d'écrire
 };
 
 /* ------------------------------------------------------------------ */
@@ -104,22 +105,30 @@ function readDeclared() {
 
 async function analyse(query) {
   const btn = $('analyse');
+  const seq = ++state.reqSeq;
   btn.disabled = true;
   btn.textContent = 'Analyse…';
   $('err').hidden = true;
   $('source-hint').textContent = 'Interrogation de l’API Recherche d’entreprises (INSEE/RNE)…';
   try {
     const res = await loadCase(query);
+    // Une analyse plus récente a été lancée pendant l'attente : elle gagne.
+    // Sans ce jeton, une réponse lente écraserait la saisie en cours et
+    // l'audit affiché ne correspondrait plus à la requête visible.
+    if (seq !== state.reqSeq) return;
     state.data = res;
     state.query = query;
     render();
   } catch (e) {
+    if (seq !== state.reqSeq) return;
     $('err').textContent = `Échec : ${e.message}. Essayez un SIREN à 9 chiffres (ex. 947870697) ou choisissez un cas ci-dessus.`;
     $('err').hidden = false;
     $('source-hint').textContent = 'Aucune donnée chargée.';
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Analyser';
+    if (seq === state.reqSeq) {
+      btn.disabled = false;
+      btn.textContent = 'Analyser';
+    }
   }
 }
 

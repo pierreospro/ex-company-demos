@@ -1,21 +1,31 @@
 name: selftest
+
 on:
   push:
     branches: [master]
   workflow_dispatch:
+
 jobs:
   verifier:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Outils disponibles dans le runner
         run: |
           echo "runner=$(uname -srm)"
-          python3 --version
           node --version
           git --version
-      - name: Verifier le site statique
+
+      - name: Le site hôte répond (fichiers de base)
         run: |
           test -f index.html
           test -f status.json
-          echo "index.html et status.json presents"
+          test -f presence-locale/index.html
+          echo "index.html, status.json et presence-locale/index.html présents"
+
+      - name: presence-locale — références, imports ES, ressources externes, secrets
+        run: node presence-locale/checks.mjs
+
+      - name: presence-locale — moteur réellement déployé (8 contrôles, données synthétiques)
+        run: node presence-locale/selftest.mjs
