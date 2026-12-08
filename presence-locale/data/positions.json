@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-08T10:09:00Z",
+ "genere": "2026-12-08T10:29:33Z",
  "methode": {
   "detail": "une requête par page Maps centrée sur l'adresse de l'établissement, défilement du panneau de résultats, capture PNG avec bandeau horodaté et empreinte SHA-256 consignée dans state/releves/",
   "limite": "l'ordre du pack local varie d'une session à l'autre : deux relevés ne se comparent pas comme une progression certaine",
