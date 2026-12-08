@@ -42,8 +42,8 @@ SIREN / nom
                        (aucune I/O, aucun DOM → identiques dans le navigateur et dans les tests)
 ```
 
-- **Aucun backend, aucun compte, aucune base.** C'est un site statique : 6 fichiers
-  (~90 Ko), zéro dépendance npm, zéro CDN.
+- **Aucun backend, aucun compte, aucune base.** C'est un site statique : 7 fichiers servis
+  (107 Ko au total, mesuré le 08/12/2026), zéro dépendance npm, zéro CDN.
 - **Aucune donnée envoyée à un tiers** en dehors des deux API publiques françaises
   ci-dessus, appelées depuis le navigateur du visiteur. Rien n'est journalisé côté serveur
   (il n'y a pas de serveur).
