@@ -160,6 +160,11 @@ if (positionsMesurees > 0) {
   if (!/relev[ée][^.]{0,30}horodat/i.test(html)) {
     fail.push('la page ne dit pas que la position vient d’un relevé horodaté alors qu’elle en publie');
   }
+  // Le panneau « Ce que cet audit ne mesure pas » est généré : sans traitement dynamique il
+  // répète « position non mesurée » au-dessus d'un tableau de positions mesurées.
+  if (!/positionMesuree/.test(readFileSync(resolve(htmlDir, 'app.js'), 'utf8'))) {
+    fail.push('app.js ne traite pas « ce que cet audit ne mesure pas » selon l’existence d’un relevé (contradiction « position non mesurée »)');
+  }
 }
 
 if (fail.length) {

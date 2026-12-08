@@ -311,7 +311,8 @@ function renderPosition(out) {
        <p class="ev">Session : ${esc(rel.session || 'anonyme')} · centre ${esc(rel.centre)} au zoom ${esc(rel.zoom)}.</p>`
     : `<p class="ev"><b>Aucun relevé pour cet établissement.</b> Les requêtes ci-dessous n'ont pas été mesurées : elles sont « à mesurer », pas « position 0 ».</p>`;
 
-  const aMesurerBlock = `
+  const aMesurerBlock = aMesurer.length
+    ? `
     <h4>À mesurer — ${aMesurer.length} requête${aMesurer.length > 1 ? 's' : ''} du kit sans relevé</h4>
     <table class="crit">
       <thead><tr><th>Requête cible</th><th>Statut</th><th>Ce qui sera relevé</th></tr></thead>
@@ -320,9 +321,11 @@ function renderPosition(out) {
             <td data-label="Statut"><span class="src declared">à mesurer</span></td>
             <td data-label="Ce qui sera relevé">position de la cible, 3 concurrents nommés, capture horodatée</td></tr>`).join('')}
       </tbody>
-    </table>
-    <p class="ev">Les requêtes mesurées et les requêtes cibles ne sont pas les mêmes listes : c'est écrit ici pour
-      que personne ne lise un « à mesurer » comme un « mesuré ».</p>`;
+    </table>`
+    : `
+    <h4>À mesurer — aucune</h4>
+    <p class="ev">Les ${esc(out.kit.queries.length)} requêtes du kit sont toutes couvertes par le relevé ci-dessus :
+      aucune ne reste « à mesurer ». Une position n'est affichée que si sa capture et son empreinte existent.</p>`;
 
   return `
     <h3>Position dans Google Maps : mesuré, puis à mesurer</h3>
@@ -347,7 +350,21 @@ function renderAudit(out) {
     <li><strong>${esc(f.text)}</strong> <span class="gain">+${esc(f.gain)} pt${f.gain > 1 ? 's' : ''}</span><br>
       <span class="ev">critère : ${esc(f.criterion)}</span></li>`).join('');
 
-  const notMeasured = a.notMeasured.map((n) => `<li><strong>${esc(n.label)}</strong> — ${esc(n.why)}</li>`).join('');
+  // « Ce que cet audit ne mesure pas » suit ce que la démo publie réellement : avec un relevé
+  // existant, écrire que la position n'est pas mesurée se contredit à l'écran (défaut du 08/12/2026).
+  const relPos = state.positions && state.positions.parSiren
+    ? state.positions.parSiren[String(out.business.siren || '')]
+    : null;
+  const positionMesuree = !!(relPos && (relPos.requetes || []).some((r) => !r.nominative));
+  const notMeasured = a.notMeasured
+    .map((n) => (n.id === 'google-position' && positionMesuree
+      ? {
+          label: 'Position sur la page de résultats google.fr (hors Google Maps)',
+          why: 'La mesure se fait sur Google Maps en session anonyme, pas sur google.fr qui bloque cette IP ; l’ordre du pack local varie d’une session à l’autre, donc deux relevés ne se comparent pas comme une progression.',
+        }
+      : n))
+    .map((n) => `<li><strong>${esc(n.label)}</strong> — ${esc(n.why)}</li>`)
+    .join('');
 
   $('panel-audit').innerHTML = `
     <div class="toolbar">
