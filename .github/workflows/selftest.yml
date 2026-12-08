@@ -27,5 +27,5 @@ jobs:
       - name: presence-locale — références, imports ES, ressources externes, secrets
         run: node presence-locale/checks.mjs
 
-      - name: presence-locale — moteur réellement déployé (8 contrôles, données synthétiques)
+      - name: presence-locale — moteur réellement déployé (10 contrôles, données synthétiques)
         run: node presence-locale/selftest.mjs

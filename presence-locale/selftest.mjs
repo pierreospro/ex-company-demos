@@ -13,7 +13,7 @@
  * workflow passe au rouge au lieu de laisser une démo cassée en production.
  */
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -151,6 +151,37 @@ check('mesure non disponible déclarée, jamais inventée', () => {
   assert.ok(ids.includes('google-position'), 'la position Google doit être déclarée non mesurée');
   assert.ok(ids.includes('google-rating'), 'la note Google doit être déclarée non mesurée');
   for (const n of out.audit.notMeasured) assert.ok(n.why && n.why.length > 30, 'absence de motif');
+});
+
+/* Des affirmations PUBLIQUES doivent rester vraies. Ajouté après qu'ops-ex a relevé
+   « aucun envoi de données » (faux : INSEE + BAN sont appelées) et « 34 points INSEE »
+   (faux : 14 + 14 + 8 = 36). Ces contrôles cassent la CI si la formulation dérive. */
+const asset = (...names) => names.map((p) => resolve(here, p)).find((p) => existsSync(p));
+const htmlPath = asset('web/index.html', 'index.html');
+const readmePath = asset('README.md');
+const API_POINTS = CRITERIA_SPEC.filter((c) => c.source === 'api').reduce((s, c) => s + c.weight, 0);
+
+check('page publique : ne prétend plus qu’aucune donnée ne sort du navigateur', () => {
+  assert.ok(htmlPath, 'index.html introuvable');
+  const html = readFileSync(htmlPath, 'utf8');
+  assert.ok(
+    !/aucun envoi de donn[ée]es?/i.test(html),
+    '« aucun envoi de données » est faux : chaque analyse appelle deux API publiques',
+  );
+  assert.match(html, /INSEE/, 'la page doit nommer l’API INSEE/RNE qu’elle appelle réellement');
+  assert.match(html, /BAN/, 'la page doit nommer l’API Adresse (BAN) qu’elle appelle réellement');
+});
+
+check(`README : total des points mesurés cohérent avec le moteur (${API_POINTS} via API)`, () => {
+  const declared = WEIGHTS_TOTAL - API_POINTS;
+  assert.ok(API_POINTS > 0 && declared > 0, 'aucun critère API ou aucun critère déclaré');
+  if (!readmePath) return; // README non recopié avec la démo publiée : rien à confronter
+  const md = readFileSync(readmePath, 'utf8');
+  assert.ok(!/\b34 points\b/.test(md), `README annonce 34 points alors que le moteur en compte ${API_POINTS}`);
+  assert.ok(
+    new RegExp(`${API_POINTS} points[\\s\\S]{0,80}INSEE`).test(md),
+    `README doit annoncer les ${API_POINTS} points issus de l'INSEE`,
+  );
 });
 
 console.log(`OK ${checks.length} contrôles sur ${enginePath.replace(here, '.')}`);

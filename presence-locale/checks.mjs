@@ -72,9 +72,38 @@ if (existsSync(dataDir)) {
   }
 }
 
+/* 5. Affirmations publiques : la page nomme-t-elle les API qu'elle appelle vraiment ?
+   sources.js est la seule source des URL réseau. Tout hôte qui y apparaît doit être nommé
+   dans la page, sinon la page ment par omission sur ce qui sort du navigateur — c'est le
+   défaut relevé le 08/12/2026 avec la phrase « aucun envoi de données ». */
+const PUBLIC_HOST_LABEL = {
+  'recherche-entreprises.api.gouv.fr': /INSEE|Recherche d.entreprises/i,
+  'api-adresse.data.gouv.fr': /BAN|Adresse/i,
+};
+const FORBIDDEN_CLAIMS = [
+  [/aucun envoi de donn[ée]es?/i, '« aucun envoi de données » : deux API publiques sont appelées'],
+];
+for (const [re, why] of FORBIDDEN_CLAIMS) if (re.test(html)) fail.push(why);
+
+const sourcesFile = resolve(htmlDir, 'sources.js');
+let apiHosts = 0;
+if (existsSync(sourcesFile)) {
+  const hosts = [...new Set(
+    [...readFileSync(sourcesFile, 'utf8').matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1].toLowerCase()),
+  )];
+  apiHosts = hosts.length;
+  if (!hosts.length) fail.push('sources.js ne déclare aucune URL d’API : contrôle impossible');
+  for (const h of hosts) {
+    const label = PUBLIC_HOST_LABEL[h];
+    if (!label) fail.push(`hôte appelé non documenté dans la page : ${h} (l’ajouter dans index.html)`);
+    else if (!label.test(html)) fail.push(`la page ne nomme pas l’API ${h} qu’elle appelle`);
+  }
+}
+
 if (fail.length) {
   for (const f of fail) console.error(`ERREUR ${f}`);
   process.exit(1);
 }
 console.log(`OK ${refs.length} références locales, ${importCount} imports ES, ${jsFiles.size} fichiers JS`);
 console.log('OK aucune ressource externe · aucun secret apparent');
+console.log(`OK ${apiHosts} hôtes d’API appelés, tous nommés sur la page · aucune affirmation « aucun envoi »`);

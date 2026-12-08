@@ -53,8 +53,8 @@ SIREN / nom
   donnée périmée.
 - **Champs déclarés vs mesurés :** Google Business Profile n'a pas d'API publique gratuite.
   Les champs « note, nombre d'avis, photos, horaires » sont donc *déclarés* par le client
-  et l'audit l'écrit critère par critère (`source : déclaré`). Les 34 points venant de
-  l'INSEE (identité légale, ancienneté, pression concurrentielle) sont, eux, mesurés.
+  et l'audit l'écrit critère par critère (`source : déclaré`). Les 36 points venant de
+  l'INSEE (identité légale 14, pression concurrentielle 14, ancienneté 8) sont, eux, mesurés.
 
 ### Les 8 critères de l'audit (poids = 100)
 
