@@ -9,7 +9,7 @@
 import {
   buildDeliverable, normalizeDeclared, SAMPLE_REVIEWS, WEIGHTS_TOTAL,
 } from './engine.js';
-import { loadCase, loadSnapshot, EFFECTIF_LABELS } from './sources.js';
+import { loadCase, loadSnapshot, loadPositions, EFFECTIF_LABELS } from './sources.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,6 +20,7 @@ const state = {
   out: null,         // deliverable
   copy: new Map(),   // clé -> texte à copier
   cases: [],
+  positions: null,   // relevés de position mesurés (data/positions.json), null si absent
   reqSeq: 0,         // jeton d'ordre : seule la dernière analyse lancée a le droit d'écrire
 };
 
@@ -248,6 +249,88 @@ function barClass(score) {
   return score >= 7 ? '' : score >= 4 ? 'mid' : 'low';
 }
 
+function normQuery(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/* Position dans Google Maps : ce qui est MESURÉ (relevé horodaté, capture + SHA-256,
+   produit par scripts/releve_maps.py et sérialisé par scripts/build_positions.py) est
+   affiché séparément de ce qui reste À MESURER. Aucune position n'est inventée : une
+   requête sans relevé est « à mesurer », une cible absente de la liste est « absente ». */
+function renderPosition(out) {
+  const siren = String(out.business.siren || '');
+  const rel = state.positions && state.positions.parSiren ? state.positions.parSiren[siren] : null;
+  const methode = state.positions && state.positions.methode;
+  const methodNote = methode
+    ? `<p class="ev">Méthode : ${esc(methode.titre)} — mode opératoire <code>${esc(methode.mode_operatoire)}</code>.
+       ${esc(methode.limite)}.${state.positions.genere ? ` Relevés sérialisés le ${esc(state.positions.genere)}.` : ''}</p>`
+    : '';
+
+  const mesures = rel ? rel.requetes.filter((r) => !r.nominative) : [];
+  const mesureesNorm = new Set(mesures.map((r) => normQuery(r.requete)));
+  const aMesurer = out.kit.queries.filter((q) => !mesureesNorm.has(normQuery(q)));
+  const nominatives = rel ? rel.requetes.filter((r) => r.nominative) : [];
+  // Une position absente n'a pas le même sens selon le statut : « absente » = la cible
+  // a été cherchée et n'est pas dans la liste ; « non attribuable » = la fiche n'a pas pu
+  // être identifiée (nom/adresse non concordants), donc l'absence n'est PAS prouvée.
+  const nonAttribuees = mesures.filter((r) => r.statut === 'non_attribuee').length;
+  const posCell = (r) => {
+    if (r.position) return `<b>${esc(r.position)}</b>`;
+    if (r.statut === 'non_attribuee') return '<b title="la fiche n\'a pas pu être identifiée dans la liste : absence non prouvée">non attribuable</b>';
+    if (r.statut === 'absente') return '<b>absente</b>';
+    return '<b>à mesurer</b>';
+  };
+  const shaCell = (s) => {
+    const v = String(s || '');
+    if (!v) return '<span class="ev">empreinte manquante</span>';
+    return `${esc(v.slice(0, 12))}…<br><span class="ev">${v.length} car.</span>`;
+  };
+
+  const rows = mesures.map((r) => `
+    <tr>
+      <td data-label="Requête mesurée">${esc(r.requete)}</td>
+      <td class="num" data-label="Position">${posCell(r)}</td>
+      <td class="num" data-label="Résultats examinés">${esc(r.nb_examines)}</td>
+      <td data-label="Top 3 au moment de la capture">${(r.top3 || []).map((n, i) => `${i + 1}. ${esc(n)}`).join(' · ')}</td>
+      <td data-label="Capture (UTC, SHA-256)"><code>${esc(r.capture)}</code><br>
+        <span class="ev">${esc((r.utc || '').slice(11, 19))} UTC · ${shaCell(r.sha256)}</span></td>
+    </tr>`).join('');
+
+  const mesureBlock = mesures.length
+    ? `<h4>Mesuré — relevé de ${esc(rel.mois)} (${mesures.length} requête${mesures.length > 1 ? 's' : ''} métier, capture horodatée)</h4>
+       <table class="crit">
+         <thead><tr><th>Requête mesurée</th><th>Position</th><th>Résultats examinés</th><th>Top 3 au moment de la capture</th><th>Capture (UTC, SHA-256)</th></tr></thead>
+         <tbody>${rows}</tbody>
+       </table>
+       ${nominatives.length ? `<p class="ev">Recherche nominative (${esc(nominatives.map((n) => n.requete).join(', '))}) : ${esc(nominatives.map((n) => `${n.nb_examines} résultats examinés, cible ${n.position ? `en position ${n.position}` : 'absente'}`).join(' ; '))}.</p>` : ''}
+       ${nonAttribuees ? `<p class="ev"><b>${nonAttribuees} requête${nonAttribuees > 1 ? 's' : ''} non attribuable${nonAttribuees > 1 ? 's' : ''} :</b> la fiche n'a pas pu être identifiée dans la liste (nom et adresse non concordants), donc
+         l'absence n'est pas prouvée — ce n'est pas une position, et ce n'est pas un « 0 ».</p>` : ''}
+       ${(rel.rejets || []).length ? `<p class="ev"><b>${rel.rejets.length} mesure${rel.rejets.length > 1 ? 's' : ''} écartée${rel.rejets.length > 1 ? 's' : ''} et conservée${rel.rejets.length > 1 ? 's' : ''} comme telle${rel.rejets.length > 1 ? 's' : ''} :</b>
+         ${esc(rel.rejets.map((x) => `${x.requete} (${x.raison})`).join(' ; '))}</p>` : ''}
+       <p class="ev">Session : ${esc(rel.session || 'anonyme')} · centre ${esc(rel.centre)} au zoom ${esc(rel.zoom)}.</p>`
+    : `<p class="ev"><b>Aucun relevé pour cet établissement.</b> Les requêtes ci-dessous n'ont pas été mesurées : elles sont « à mesurer », pas « position 0 ».</p>`;
+
+  const aMesurerBlock = `
+    <h4>À mesurer — ${aMesurer.length} requête${aMesurer.length > 1 ? 's' : ''} du kit sans relevé</h4>
+    <table class="crit">
+      <thead><tr><th>Requête cible</th><th>Statut</th><th>Ce qui sera relevé</th></tr></thead>
+      <tbody>${aMesurer.map((q) => `
+        <tr><td data-label="Requête cible">${esc(q)}</td>
+            <td data-label="Statut"><span class="src declared">à mesurer</span></td>
+            <td data-label="Ce qui sera relevé">position de la cible, 3 concurrents nommés, capture horodatée</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <p class="ev">Les requêtes mesurées et les requêtes cibles ne sont pas les mêmes listes : c'est écrit ici pour
+      que personne ne lise un « à mesurer » comme un « mesuré ».</p>`;
+
+  return `
+    <h3>Position dans Google Maps : mesuré, puis à mesurer</h3>
+    ${methodNote}
+    ${mesureBlock}
+    ${aMesurerBlock}`;
+}
+
 function renderAudit(out) {
   const a = out.audit;
   // Chaque cellule porte son en-tête en data-label : sous 640 px la table devient une
@@ -283,6 +366,8 @@ function renderAudit(out) {
 
     <h3>${esc(a.fixes.length)} correctifs, classés par points gagnables</h3>
     <ol class="fixes">${fixes}</ol>
+
+    ${renderPosition(out)}
 
     <h3>Ce que cet audit ne mesure pas</h3>
     <ul class="tight">${notMeasured}</ul>
@@ -633,6 +718,8 @@ async function init() {
   const snap = await loadSnapshot();
   state.snapshotCapturedAt = snap.capturedAt;
   state.cases = snap.entries || [];
+  // Relevés de position mesurés : chargés une fois, tolérants à l'absence du fichier.
+  state.positions = await loadPositions();
 
   const sel = $('preset');
   sel.innerHTML = state.cases.map((c) => {

@@ -305,6 +305,31 @@ export async function loadSnapshot(url = './data/snapshot.json') {
 }
 
 /**
+ * Charge les relevés de position MESURÉS (`data/positions.json`), produits par
+ * scripts/releve_maps.py puis sérialisés par scripts/build_positions.py à partir de
+ * captures horodatées + SHA-256. Fichier optionnel : s'il est absent (404) ou
+ * illisible, on renvoie null et la page affiche « à mesurer » — jamais une position
+ * inventée, jamais un plantage au chargement.
+ */
+let POSITIONS = null;
+let POSITIONS_TRIED = false;
+
+export async function loadPositions(url = './data/positions.json') {
+  if (POSITIONS_TRIED) return POSITIONS;
+  POSITIONS_TRIED = true;
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    POSITIONS = data && data.parSiren && typeof data.parSiren === 'object' ? data : null;
+    return POSITIONS;
+  } catch {
+    POSITIONS = null;
+    return null;
+  }
+}
+
+/**
  * Charge tout ce qu'il faut pour un SIREN : identité + géocodage + concurrence.
  * Retourne { business, market, provenance } — provenance vaut 'live' ou 'snapshot'.
  */

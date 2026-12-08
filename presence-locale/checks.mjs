@@ -100,6 +100,56 @@ if (existsSync(sourcesFile)) {
   }
 }
 
+/* 6. Position : le bloc « mesuré / à mesurer » doit être BRANCHÉ, pas seulement écrit.
+   Défaut constaté le 08/12/2026 : renderPosition() existait mais n'était appelée nulle
+   part et data/positions.json n'était jamais chargé — la démo affichait donc « aucun
+   relevé » même quand un relevé existait. Ces contrôles empêchent la régression. */
+const appFile = resolve(htmlDir, 'app.js');
+const appSrc = existsSync(appFile) ? readFileSync(appFile, 'utf8') : '';
+if (!appSrc) {
+  fail.push('app.js absent : contrôle du branchement de la position impossible');
+} else {
+  const renderCalls = (appSrc.match(/renderPosition\s*\(/g) || []).length;
+  if (!/import[\s\S]{0,200}loadPositions/.test(appSrc)) fail.push('app.js n’importe pas loadPositions() : data/positions.json ne serait jamais chargé');
+  if (!/loadPositions\(\)/.test(appSrc)) fail.push('app.js n’appelle pas loadPositions() sans argument (chemin par défaut)');
+  if (renderCalls < 2) fail.push('renderPosition() est définie mais jamais appelée : le bloc position ne s’affiche pas');
+}
+const positionsPath = resolve(dataDir, 'positions.json');
+let positionsMesurees = 0;
+if (!existsSync(positionsPath)) {
+  fail.push('data/positions.json absent : la démo ne peut pas distinguer « mesuré » de « à mesurer »');
+} else {
+  let pos = null;
+  try {
+    pos = JSON.parse(readFileSync(positionsPath, 'utf8'));
+  } catch (e) {
+    fail.push(`data/positions.json illisible : ${e.message}`);
+  }
+  if (pos) {
+    if (!pos.parSiren || typeof pos.parSiren !== 'object') fail.push('positions.json : clé parSiren manquante');
+    if (!pos.genere) fail.push('positions.json : date de génération (genere) absente');
+    if (!pos.methode || !pos.methode.mode_operatoire) fail.push('positions.json : mode opératoire non cité');
+    const statuts = new Set(['mesuree', 'absente', 'non_attribuee']);
+    let mesurees = 0;
+    for (const [siren, entree] of Object.entries(pos.parSiren || {})) {
+      for (const q of entree.requetes || []) {
+        const id = `${siren}/${q.requete}`;
+        if (!statuts.has(q.statut)) fail.push(`positions.json ${id} : statut inconnu « ${q.statut} »`);
+        if (q.position === 0) fail.push(`positions.json ${id} : position 0 interdite (0 n’est pas une position)`);
+        if (q.statut === 'mesuree') {
+          mesurees += 1;
+          if (!Number.isInteger(q.position) || q.position < 1) fail.push(`positions.json ${id} : statut mesurée sans position entière`);
+          if (!/^[0-9a-f]{64}$/i.test(String(q.sha256 || ''))) fail.push(`positions.json ${id} : empreinte SHA-256 absente ou tronquée (position non prouvable)`);
+          if (!q.capture) fail.push(`positions.json ${id} : capture absente`);
+          if (!/^\d{4}-\d{2}-\d{2}T/.test(String(q.utc || ''))) fail.push(`positions.json ${id} : horodatage UTC absent`);
+        }
+        if (q.statut === 'non_attribuee' && q.position) fail.push(`positions.json ${id} : non attribuée mais position renseignée`);
+      }
+    }
+    positionsMesurees = mesurees;
+  }
+}
+
 if (fail.length) {
   for (const f of fail) console.error(`ERREUR ${f}`);
   process.exit(1);
@@ -107,3 +157,4 @@ if (fail.length) {
 console.log(`OK ${refs.length} références locales, ${importCount} imports ES, ${jsFiles.size} fichiers JS`);
 console.log('OK aucune ressource externe · aucun secret apparent');
 console.log(`OK ${apiHosts} hôtes d’API appelés, tous nommés sur la page · aucune affirmation « aucun envoi »`);
+console.log(`OK bloc position branché (loadPositions + renderPosition) · ${positionsMesurees} position(s) mesurée(s) prouvée(s) par capture + SHA-256`);

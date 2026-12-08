@@ -1,0 +1,411 @@
+{
+ "genere": "2026-12-08T09:36:23Z",
+ "methode": {
+  "detail": "une requête par page Maps centrée sur l'adresse de l'établissement, défilement du panneau de résultats, capture PNG avec bandeau horodaté et empreinte SHA-256 consignée dans state/releves/",
+  "limite": "l'ordre du pack local varie d'une session à l'autre : deux relevés ne se comparent pas comme une progression certaine",
+  "mode_operatoire": "docs/audits/README.md §1",
+  "titre": "Google Maps, session anonyme sans historique, cookies refusés"
+ },
+ "parSiren": {
+  "402256499": {
+   "adresse_controlee": [
+    "ours",
+    "rouen"
+   ],
+   "attribuable": true,
+   "centre": "49.4408,1.0910",
+   "cible": "Tourmente Coiffure",
+   "homonymes_ecartes": 0,
+   "mois": "2026-12",
+   "operateur": "eng-ex",
+   "rejets": [
+    {
+     "capture": "state/captures/402256499/2026-12/coiffeur-rouen.jpg",
+     "capture_at_utc": "2026-12-08T06:37:19Z",
+     "capture_sha256_consigne": "a6667cbb4767d3682b216935835d4962ec68fb01903c02b8499d5da0f5a3bdcd",
+     "nb_resultats_listes": 6,
+     "raison": "panneau de résultats non chargé (6 entrées au lieu de ~60) et capture écrasée par la requête « coiffeur Rouen » qui partageait le même nom de fichier : l'empreinte consignée ne correspond plus au fichier, la mesure n'est pas prouvable",
+     "requete": "coiffeur rouen"
+    },
+    {
+     "capture": "state/captures/402256499/2026-12/coiffeur-pas-cher-rouen.jpg",
+     "capture_at_utc": "2026-12-08T09:02:44Z",
+     "capture_sha256_consigne": "bce49609663a02efe02a5af72f649026acfd2ef20a885c0508eb05f77164d3ad",
+     "nb_resultats_listes": 6,
+     "raison": "affichage limité de Google Maps : 6 résultats seulement, bandeau « Vous voyez un affichage limité de Google Maps » — liste tronquée par le fournisseur, position non mesurable",
+     "requete": "coiffeur pas cher Rouen"
+    },
+    {
+     "capture": "state/captures/402256499/2026-12/barbier-rouen.jpg",
+     "capture_at_utc": "2026-12-08T09:04:17Z",
+     "capture_sha256_consigne": "d3164bf52aaa2427e85253325eea71d0cb1bbb528381dcebbfac0ee1fc7363ce",
+     "nb_resultats_listes": 3,
+     "raison": "affichage limité de Google Maps : 3 résultats seulement, bandeau « Vous voyez un affichage limité de Google Maps » après une série de requêtes depuis la même IP — liste tronquée, position non mesurable",
+     "requete": "barbier Rouen"
+    }
+   ],
+   "requetes": [
+    {
+     "capture": "coiffeur-76000.jpg",
+     "fiche": "XAVIER TOURMENTE - Maison de Coiffure",
+     "nb_examines": 56,
+     "nominative": false,
+     "position": 25,
+     "requete": "coiffeur 76000",
+     "sha256": "18c358c7b7f7da74d9d5dd29d9dc3d589487214c587fef4c429da5d53695082e",
+     "statut": "mesuree",
+     "top3": [
+      "Charles-Edouard Masson - Le salon",
+      "Une Autre Image, le Salon",
+      "LE LOFT COIFFURE ROUEN"
+     ],
+     "url": "https://www.google.com/maps/search/coiffeur%2076000/@49.4408,1.0910,14z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:32:04Z"
+    },
+    {
+     "capture": "salon-de-coiffure-rouen.jpg",
+     "fiche": "XAVIER TOURMENTE - Maison de Coiffure",
+     "nb_examines": 55,
+     "nominative": false,
+     "position": 24,
+     "requete": "salon de coiffure rouen",
+     "sha256": "7ddee108a013445b0992503dc51449649e527523d004faf3615ad721deda9efe",
+     "statut": "mesuree",
+     "top3": [
+      "PROJECTYON - Rouen",
+      "By Me",
+      "MAXIME Coiffure & Hair SPA"
+     ],
+     "url": "https://www.google.com/maps/search/salon%20de%20coiffure%20rouen/@49.4408,1.0910,14z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:32:32Z"
+    },
+    {
+     "capture": "coiffeur-homme-rouen.jpg",
+     "fiche": "XAVIER TOURMENTE - Maison de Coiffure",
+     "nb_examines": 61,
+     "nominative": false,
+     "position": 47,
+     "requete": "coiffeur homme rouen",
+     "sha256": "5e8c5fb0e1090fa3bd807cb6e7a92e7bf6fb5f737540120d8261dcf43cd294b9",
+     "statut": "mesuree",
+     "top3": [
+      "Styl'Men salon de coiffure homme - barbier",
+      "The Box",
+      "Gentlemen 76"
+     ],
+     "url": "https://www.google.com/maps/search/coiffeur%20homme%20rouen/@49.4408,1.0910,14z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:33:01Z"
+    },
+    {
+     "capture": "coiffeur-rouen.jpg",
+     "fiche": "XAVIER TOURMENTE - Maison de Coiffure",
+     "nb_examines": 54,
+     "nominative": false,
+     "position": 25,
+     "requete": "coiffeur Rouen",
+     "sha256": "3529277583731b94be01a244fbe4d2c305521ddee82f61f784289c2328397473",
+     "statut": "mesuree",
+     "top3": [
+      "L'Atelier du ciseau - Rouen Constantine",
+      "Coiffeur Chez Max Gold - Rouen",
+      "PROJECTYON - Rouen"
+     ],
+     "url": "https://www.google.com/maps/search/coiffeur%20Rouen/@49.4408,1.0910,14z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:34:14Z"
+    },
+    {
+     "capture": "coiffeur-rouen-2.jpg",
+     "fiche": "XAVIER TOURMENTE - Maison de Coiffure",
+     "nb_examines": 61,
+     "nominative": false,
+     "position": 32,
+     "requete": "coiffeur rouen",
+     "sha256": "3fa6c4337cedbca4cac2c12214d00bde72efd9b7d0a1a6422396485dfafec9b2",
+     "statut": "mesuree",
+     "top3": [
+      "Coiffeur Chez Max Gold - Rouen",
+      "PROJECTYON - Rouen",
+      "L'Atelier du ciseau - Rouen Constantine"
+     ],
+     "url": "https://www.google.com/maps/search/coiffeur%20rouen/@49.4408,1.0910,14z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:31:36Z"
+    }
+   ],
+   "session": "sans compte Google, cookies refusés, viewport 1280x900",
+   "zoom": 14
+  },
+  "843311556": {
+   "adresse_controlee": [
+    "franz",
+    "liszt",
+    "rouen"
+   ],
+   "attribuable": false,
+   "centre": "49.4432,1.0999",
+   "cible": "ABDELATIF BENAMARA (AB PLOMBERIE)",
+   "homonymes_ecartes": 0,
+   "mois": "2026-12",
+   "operateur": "eng-ex",
+   "rejets": [],
+   "requetes": [
+    {
+     "capture": "plombier-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 60,
+     "nominative": false,
+     "position": null,
+     "requete": "plombier rouen",
+     "sha256": "1c956375c2a74f723d709dd9a995985d6a325d87ae7edd60ac3e6d1479527609",
+     "statut": "non_attribuee",
+     "top3": [
+      "Artisan Plombier Rouen Métropole (APRM)",
+      "Atelier Delaunay",
+      "CR Plomberie Rouen"
+     ],
+     "url": "https://www.google.com/maps/search/plombier%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:30:02Z"
+    },
+    {
+     "capture": "depannage-plomberie-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 60,
+     "nominative": false,
+     "position": null,
+     "requete": "dépannage plomberie rouen",
+     "sha256": "f8498884c000990b9917dd862c9950f64e23e319fdc67af98426114381c3c6ea",
+     "statut": "non_attribuee",
+     "top3": [
+      "Atelier Delaunay",
+      "Artisan Plombier Rouen Métropole (APRM)",
+      "Habitassist Plombier Chauffagiste"
+     ],
+     "url": "https://www.google.com/maps/search/d%C3%A9pannage%20plomberie%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:27:07Z"
+    },
+    {
+     "capture": "plombier-chauffagiste-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 59,
+     "nominative": false,
+     "position": null,
+     "requete": "plombier chauffagiste rouen",
+     "sha256": "6f24c4d1f5a84bb5de037582905c7199cba8f3cac2df84f7600dc9efd968b35f",
+     "statut": "non_attribuee",
+     "top3": [
+      "Habitassist Plombier Chauffagiste",
+      "Atelier Delaunay",
+      "Artisan Plombier Rouen Métropole (APRM)"
+     ],
+     "url": "https://www.google.com/maps/search/plombier%20chauffagiste%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:27:35Z"
+    },
+    {
+     "capture": "plombier-76000.jpg",
+     "fiche": null,
+     "nb_examines": 60,
+     "nominative": false,
+     "position": null,
+     "requete": "plombier 76000",
+     "sha256": "3e02033abda036f9edd4620f8304a64ec4aad562cd7b0e4af218ccd623a2a11a",
+     "statut": "non_attribuee",
+     "top3": [
+      "Artisan Plombier Rouen Métropole (APRM)",
+      "Atelier Delaunay",
+      "Habitassist Plombier Chauffagiste"
+     ],
+     "url": "https://www.google.com/maps/search/plombier%2076000/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:30:30Z"
+    },
+    {
+     "capture": "urgence-plomberie-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 52,
+     "nominative": false,
+     "position": null,
+     "requete": "urgence plomberie rouen",
+     "sha256": "73a5a084150bee2be53635171937986d20ac2ab8540d2d0c92f90b80d5eaf97f",
+     "statut": "non_attribuee",
+     "top3": [
+      "Habitassist Plombier Chauffagiste",
+      "Atelier Delaunay",
+      "Artisan Plombier Rouen Métropole (APRM)"
+     ],
+     "url": "https://www.google.com/maps/search/urgence%20plomberie%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:30:58Z"
+    }
+   ],
+   "session": "sans compte Google, cookies refusés, viewport 1280x900",
+   "zoom": 13
+  },
+  "947870697": {
+   "adresse_controlee": [
+    "nostre",
+    "rouen"
+   ],
+   "attribuable": true,
+   "centre": "49.4432,1.0999",
+   "cible": "Lemarchand Plomberie",
+   "homonymes_ecartes": 3,
+   "mois": "2026-12",
+   "operateur": "eng-ex",
+   "rejets": [],
+   "requetes": [
+    {
+     "capture": "plombier-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 60,
+     "nominative": false,
+     "position": null,
+     "requete": "plombier rouen",
+     "sha256": "fa76e2e87d84337957ef5166037e62ab01402af2da77c61a7491fa610d068f3a",
+     "statut": "absente",
+     "top3": [
+      "Artisan Plombier Rouen Métropole (APRM)",
+      "Atelier Delaunay",
+      "CR Plomberie Rouen"
+     ],
+     "url": "https://www.google.com/maps/search/plombier%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:24:03Z"
+    },
+    {
+     "capture": "depannage-plomberie-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 60,
+     "nominative": false,
+     "position": null,
+     "requete": "dépannage plomberie rouen",
+     "sha256": "f7105bb4a7a6a06c098a323c193d7a74444874b1d7bc89f6c340b616342402f7",
+     "statut": "absente",
+     "top3": [
+      "Atelier Delaunay",
+      "Artisan Plombier Rouen Métropole (APRM)",
+      "Habitassist Plombier Chauffagiste"
+     ],
+     "url": "https://www.google.com/maps/search/d%C3%A9pannage%20plomberie%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:24:42Z"
+    },
+    {
+     "capture": "plombier-chauffagiste-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 59,
+     "nominative": false,
+     "position": null,
+     "requete": "plombier chauffagiste rouen",
+     "sha256": "d354c44b1a963934e8329eacc89f20764aefe49eab8928a869da96dfbbc54433",
+     "statut": "absente",
+     "top3": [
+      "Habitassist Plombier Chauffagiste",
+      "Atelier Delaunay",
+      "Artisan Plombier Rouen Métropole (APRM)"
+     ],
+     "url": "https://www.google.com/maps/search/plombier%20chauffagiste%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:25:10Z"
+    },
+    {
+     "capture": "plombier-76000.jpg",
+     "fiche": null,
+     "nb_examines": 60,
+     "nominative": false,
+     "position": null,
+     "requete": "plombier 76000",
+     "sha256": "dbef91711cab5d31d65ba92874169a42e85b20a8a46d7dd38a1676f02ce1739b",
+     "statut": "absente",
+     "top3": [
+      "Artisan Plombier Rouen Métropole (APRM)",
+      "Atelier Delaunay",
+      "Habitassist Plombier Chauffagiste"
+     ],
+     "url": "https://www.google.com/maps/search/plombier%2076000/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:25:37Z"
+    },
+    {
+     "capture": "urgence-plomberie-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 52,
+     "nominative": false,
+     "position": null,
+     "requete": "urgence plomberie rouen",
+     "sha256": "7c7217a2b99fa172136b3a9311f3454c691206b013c9672fe80c4338f9a91964",
+     "statut": "absente",
+     "top3": [
+      "Habitassist Plombier Chauffagiste",
+      "Atelier Delaunay",
+      "Artisan Plombier Rouen Métropole (APRM)"
+     ],
+     "url": "https://www.google.com/maps/search/urgence%20plomberie%20rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T09:26:05Z"
+    },
+    {
+     "capture": "fiche-etablissement.jpg",
+     "fiche": null,
+     "nb_examines": 20,
+     "nominative": true,
+     "position": null,
+     "requete": "Lemarchand Plomberie Rouen",
+     "sha256": "b9d9f7580477aeba13d8013416ded037a85ab682312183c093efb4955f73bd58",
+     "statut": "absente",
+     "top3": [
+      "Lemarchand S.A.S",
+      "Lemarchand-multiservices",
+      "Lemarchand Elagage"
+     ],
+     "url": "https://www.google.com/maps/search/Lemarchand%20Plomberie%20Rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T05:52:13Z"
+    },
+    {
+     "capture": "fuite-d-eau-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 13,
+     "nominative": false,
+     "position": null,
+     "requete": "fuite d'eau Rouen",
+     "sha256": "5dafdc1393676880248f8704f6fe7643aefd4ba8ef46acc0c1708ac773935202",
+     "statut": "absente",
+     "top3": [
+      "Eau et solutions - Recherche de fuite",
+      "FUITO - Recherche de fuites Le Havre, Rouen, Yvetot, Évreux - Normandie",
+      "ADRÉ Eau - Recherche de fuite d'eau - fuite piscine - plomberie | Rouen"
+     ],
+     "url": "https://www.google.com/maps/search/fuite%20d%27eau%20Rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T08:37:22Z"
+    },
+    {
+     "capture": "chauffe-eau-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 60,
+     "nominative": false,
+     "position": null,
+     "requete": "chauffe-eau Rouen",
+     "sha256": "02b2750c536491607f8331855ba72212b161ea660d1a9292c9d0484c7bb67ada",
+     "statut": "absente",
+     "top3": [
+      "Habitassist Plombier Chauffagiste",
+      "Atelier Delaunay",
+      "Techni-chaud'froid76"
+     ],
+     "url": "https://www.google.com/maps/search/chauffe-eau%20Rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T08:37:49Z"
+    },
+    {
+     "capture": "plombier-urgence-24h-rouen.jpg",
+     "fiche": null,
+     "nb_examines": 36,
+     "nominative": false,
+     "position": null,
+     "requete": "plombier urgence 24h Rouen",
+     "sha256": "de0598ba14a9753347eb3a63934ee20a1a7133c55b85b29c8f3ca23b3af97c26",
+     "statut": "absente",
+     "top3": [
+      "Habitassist Plombier Chauffagiste",
+      "Artisan Plombier Rouen Métropole (APRM)",
+      "Atelier Delaunay"
+     ],
+     "url": "https://www.google.com/maps/search/plombier%20urgence%2024h%20Rouen/@49.4432,1.0999,13z?hl=fr&gl=FR",
+     "utc": "2026-12-08T08:38:17Z"
+    }
+   ],
+   "session": "sans compte Google, cookies refusés, viewport 1280x900",
+   "zoom": 13
+  }
+ }
+}

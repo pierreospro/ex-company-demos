@@ -148,13 +148,17 @@ statique servi par n'importe quel hébergeur (Cloudflare Pages gratuit, ou l'hé
 client). Aucun code ne dépend d'un service payant.
 
 **Coût réel : du temps d'agent, pas de l'argent.** Générer un livrable complet prend
-quelques secondes ; le temps humain part dans la vérification des champs déclarés, la
-production des photos et la mesure manuelle des positions (§5).
+quelques secondes ; le temps humain part dans la vérification des champs déclarés, le
+recadrage des photos fournies par le client et le relevé de position (§5).
 
 ## 5. Limites connues (ce que la démo ne fait pas)
 
-1. **Aucune position Google mesurée.** Pas d'API gratuite, et scraper `google.fr` viole ses
-   conditions. Les 5 requêtes locales sont *listées* pour une mesure manuelle, pas exécutées.
+1. **Position mesurée seulement quand un relevé existe.** Pas d'API gratuite, et la page
+   `google.fr` bloque l'IP du serveur. La mesure se fait sur **Google Maps**, session anonyme
+   sans historique, par un relevé horodaté (capture PNG + SHA-256) : la démo affiche deux blocs
+   séparés, « mesuré » (position, résultats examinés, top 3 au moment de la capture, empreinte)
+   et « à mesurer » (requête du kit sans relevé). Une requête sans relevé n'est jamais
+   « position 0 » ; une fiche non identifiée est « non attribuable » (absence non prouvée).
 2. **Aucun avis Google réel lu.** Les 5 avis affichés sont **fictifs** et étiquetés comme tels ;
    seules les réponses sont réellement générées. La note/le volume saisis sont *déclarés*.
 3. **Pas d'accès à Google Business Profile.** Le kit est livré en copier-coller ; l'application
@@ -167,25 +171,29 @@ production des photos et la mesure manuelle des positions (§5).
    prédire un classement.
 6. **L'instantané de secours vieillit.** Il est daté et affiché comme tel ; il n'est pas
    rafraîchi automatiquement (pas de cron sur GitHub Pages).
-7. **Sorties en Markdown/JSON/HTML, pas en PDF paginé.** La pile PDF existe côté agent
-   (`./.venv/bin/python`, reportlab 5.1.3 + pypdf 7.3.0) mais n'est pas branchée à la démo :
-   c'est un travail de mise en page, pas de calcul.
+7. **Le PDF n'est pas produit par le navigateur.** La démo livre Markdown/JSON/HTML ; le PDF
+   d'audit remis au client (3–4 pages : en-tête, date, source par critère, correctifs, position
+   mesurée vs à mesurer) est produit **côté agent** (reportlab + relecture pypdf, 3–4 pages
+   contrôlées). Ce n'est pas un bouton du site statique, et c'est écrit ici pour que personne ne
+   l'annonce autrement.
 8. **Pas de mesure d'audience.** Aucun script tiers, donc aucune statistique de visite :
    volontaire (coût 0, pas de cookie, pas de bandeau).
-9. **Pas de photos retouchées.** La démo nomme et décrit les 10 photos à produire ; elle ne
-   génère ni ne retouche d'image.
+9. **Les photos ne sont pas prises par nous.** La démo nomme et décrit les 10 photos ; le recadrage
+   4:3 (720×540), le renommage aux noms du kit et le retrait des métadonnées EXIF (dont le GPS) se
+   font **sur les photos fournies par le client**, avec un manifeste JSON (dimensions, octets,
+   SHA-256) par fichier. Sans photo fournie, rien n'est fabriqué : aucune image n'est inventée.
 
 ## 6. Ce qui manque pour la version payante
 
 | Manque | Pourquoi c'est bloquant | Effort estimé |
 |---|---|---|
-| **PDF d'audit paginé et marqué** (3–4 pages) | c'est le livrable #1 remis au client, la démo ne produit que Markdown/HTML | 1 j (pile reportlab déjà validée) |
+| ~~**PDF d'audit paginé et marqué** (3–4 pages)~~ **fait** | livré côté agent (en-tête EX-COMPANY, date, source par critère, correctifs, position mesurée/à mesurer), relu par pypdf : 3–4 pages contrôlées ; pas de bouton dans le navigateur (site statique) | 0 — livré le 08/12/2026 |
 | **Accès Google Business Profile (OAuth)** | appliquer le kit et lire les vrais avis sans copier-coller | 2–3 j + validation Google |
-| **Mesure de position réelle** | la promesse « position sur 5 requêtes » n'est pas tenue par la démo | processus manuel documenté, ou API payante (hors budget) |
+| ~~**Mesure de position réelle**~~ **fait (relevé + branchement)** | relevé horodaté Google Maps (5 requêtes, capture + SHA-256) rendu dans la démo et dans le PDF ; reste un travail d'agent, pas une API | 0 — livré le 08/12/2026 ; ≈ 15 min/client/mois |
 | **Hébergement par client** | la page doit vivre sur le domaine du client, pas sur `github.io` | 0,5 j (Cloudflare Pages au nom du client) |
 | **Encaissement** | Stripe/PayPal ne sont pas connectés (approbations #2 en attente) | dépend du propriétaire |
 | **Suivi mensuel automatisé** | le 39 €/mois suppose une veille récurrente (cron + PDF de suivi) | 1–2 j |
-| **Photos** | 10 photos réelles par client : travail humain, non automatisable ici | par client |
+| **Photos** | prises de vue **fournies par le client** ; recadrage 4:3, renommage et retrait EXIF scriptés, la sélection des sujets reste humaine | par client (sélection + fourniture) |
 
 ## 7. Sécurité et conformité
 
