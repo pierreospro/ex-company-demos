@@ -250,12 +250,14 @@ function barClass(score) {
 
 function renderAudit(out) {
   const a = out.audit;
+  // Chaque cellule porte son en-tête en data-label : sous 640 px la table devient une
+  // liste de cartes (CSS) et l'intitulé de colonne reste lisible sans ligne d'en-tête.
   const rows = a.criteria.map((c) => `
     <tr>
-      <td>${esc(c.label)}<span class="ev">${esc(c.evidence || '')}</span></td>
-      <td class="num">${esc(c.score)}/10<div class="bar ${barClass(c.score)}"><i style="width:${Math.max(0, Math.min(100, c.score * 10))}%"></i></div></td>
-      <td class="num">${esc(c.points)} / ${esc(c.max)}</td>
-      <td><span class="src ${esc(c.source)}">${esc(c.sourceLabel)}</span></td>
+      <td data-label="Critère et preuve">${esc(c.label)}<span class="ev">${esc(c.evidence || '')}</span></td>
+      <td class="num" data-label="Note">${esc(c.score)}/10<div class="bar ${barClass(c.score)}"><i style="width:${Math.max(0, Math.min(100, c.score * 10))}%"></i></div></td>
+      <td class="num" data-label="Points">${esc(c.points)} / ${esc(c.max)}</td>
+      <td class="srccell" data-label="Source"><span class="src ${esc(c.source)}">${esc(c.sourceLabel)}</span></td>
     </tr>`).join('');
 
   const fixes = a.fixes.map((f) => `
